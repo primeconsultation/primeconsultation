@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Prime Consultation | بوابتك لبيتك الجديد — وحدات للبيع في العبور والقاهرة الجديدة والعاصمة الإدارية</title>
+<meta name="description" content="Prime Consultation — بوابتك لبيتك الجديد. تصفح الوحدات المتاحة للبيع والاستثمار في العبور، الشروق، التجمع الخامس، القاهرة الجديدة، العاصمة الإدارية، العين السخنة والساحل الشمالي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efe9dd; --ink:#14201c; --muted:#5c6b64; --line:#e2ddd0;
+  --gold:#b9975b; --gold-dark:#96793f; --navy:#0f2a23; --navy2:#16382e; --green:#1a7a4c; --wa:#22c15e;
+  --radius:18px; --shadow:0 10px 30px rgba(20,32,28,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1513; --surface:#16201c; --surface2:#1e2a25; --ink:#eef2ee; --muted:#a7b5ad; --line:#2a3a33; --gold:#d4af6e; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+h1,h2,h3,.brand{font-family:"Cairo",sans-serif}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button,select,input:not([type="checkbox"]){min-height:44px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:46px;height:46px;border-radius:12px;background:var(--navy);color:#e9d5a3;display:grid;place-items:center;font-weight:900;font-size:20px;line-height:1;flex-shrink:0}
+.header .btn{direction:ltr;white-space:nowrap}
+@media (prefers-color-scheme: dark){.brand-mark{background:#d4af6e;color:#14201c}}
+.brand b{font-size:19px;line-height:1.1;display:block}
+.brand span{font-size:12.5px;color:var(--muted);display:block;line-height:1.2}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 20px;font-size:15px;transition:.18s}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-dark)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-outline{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-sm{padding:9px 16px;font-size:14px;min-height:40px}
+@media(max-width:820px){ .nav a:not(.btn){display:none} .brand b{font-size:16.5px} .brand span{font-size:11px;white-space:nowrap} .header .btn-sm{padding:8px 12px;font-size:13px} .brand-mark{width:40px;height:40px;font-size:18px} .header-inner{padding:8px 12px;gap:8px} }
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left, rgba(10,25,20,.88) 22%, rgba(10,25,20,.35) 65%, rgba(10,25,20,.15))}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:56px 18px 34px}
+.hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.25;margin:0 0 12px;font-weight:900;max-width:640px}
+.hero h1 em{font-style:normal;color:#e9d5a3}
+.hero p{font-size:clamp(16px,2.2vw,19px);color:#dbe7e0;max-width:560px;margin:0 0 22px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px}
+.stat b{font-family:"Cairo";font-size:22px;display:block;line-height:1.1}
+.stat span{font-size:13px;color:#cfe0d6}
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr}}
+
+/* Search bar */
+.searchbar{max-width:1180px;margin:-6px auto 0;position:relative;z-index:5;padding:0 18px}
+.search-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px}
+.search-card label{font-size:12.5px;font-weight:800;color:var(--muted);display:block;margin-bottom:4px}
+.search-card input,.search-card select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px}
+@media(max-width:820px){.search-card{grid-template-columns:1fr 1fr}.search-card .wide{grid-column:1/-1}}
+
+/* Sections */
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);margin:0;line-height:1.3}
+.sec-head p{color:var(--muted);margin:4px 0 0;max-width:560px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Units grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(20,32,28,.05);display:flex;flex-direction:column}
+.card-img{aspect-ratio:16/10;background:var(--surface2);position:relative;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-img .ph{height:100%;display:grid;place-items:center;font-size:44px;color:var(--gold)}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px}
+.badge.gold{background:var(--gold)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{margin:0;font-size:18px;line-height:1.4}
+.loc{color:var(--muted);font-size:14px}
+.price{font-family:"Cairo";font-weight:900;font-size:21px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.price{color:#e9d5a3}}
+.specs{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:2px}
+.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.card-actions .btn{flex:1}
+.empty{grid-column:1/-1;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:38px 22px;text-align:center}
+.empty .big{font-size:46px}
+.empty h3{margin:8px 0 6px;font-size:21px}
+.empty p{color:var(--muted);max-width:480px;margin:0 auto 16px}
+
+/* Projects survey */
+.proj-note{background:var(--surface2);border-radius:14px;padding:14px 18px;color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.proj-note b{color:var(--ink)}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(20,32,28,.05)}
+.pcard h3{margin:0;font-size:19px;line-height:1.4}
+.pcard .dev{color:var(--gold-dark);font-weight:800;font-size:14.5px}
+@media (prefers-color-scheme: dark){.pcard .dev{color:var(--gold)}}
+.pcard .zone{font-size:12.5px;font-weight:800;background:var(--surface2);border-radius:999px;padding:3px 10px;display:inline-block;width:fit-content}
+.pcard .ploc{color:var(--muted);font-size:14px}
+.urows{border-top:1px dashed var(--line)}
+.urow{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.urow:last-child{border-bottom:0}
+.urow .ut{font-weight:800;min-width:96px}
+.urow .us{color:var(--muted)}
+.urow .up{margin-inline-start:auto;font-weight:800;color:var(--navy);white-space:nowrap}
+@media (prefers-color-scheme: dark){.urow .up{color:#e9d5a3}}
+.pcard .pnote{color:var(--muted);font-size:14.5px;margin:0}
+.pmeta{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14.5px;font-weight:700;margin-top:auto;padding-top:10px}
+.pcard .wa-action{margin-top:12px}
+.pcard .wa-action .btn{width:100%}
+.wa-icon{width:20px;height:20px;flex-shrink:0}
+.pcard{cursor:pointer}
+.pcard:hover{border-color:var(--gold)}
+.details-link{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14.5px;color:var(--gold-dark);background:none;border:0;padding:6px 0 0;cursor:pointer;min-height:36px}
+@media (prefers-color-scheme: dark){.details-link{color:var(--gold)}}
+
+/* Project detail dialog */
+#projDialog{max-width:880px}
+.pd-scroll{max-height:88vh;overflow-y:auto}
+.pd-hero{position:relative}
+.pd-hero img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.pd-hero figcaption{font-size:12.5px;color:var(--muted);background:var(--surface2);padding:7px 14px}
+.pd-body{padding:20px 22px 24px}
+.pd-body h3{margin:0 0 2px;font-size:24px;line-height:1.35}
+.pd-sec{margin-top:20px}
+.pd-sec h4{font-family:"Cairo";margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.pd-sec p{color:var(--muted);margin:0 0 8px}
+.pd-box{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.pd-box p{color:var(--ink)}
+.pd-loc{font-size:16px;font-weight:700}
+.pd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pd-actions .btn{flex:1;min-width:150px}
+@media(max-width:560px){.pd-body{padding:16px}.pd-actions .btn{min-width:100%}}
+
+/* Areas */
+.area-card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:210px;display:flex;align-items:end;text-decoration:none;color:#fff}
+.area-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(8,20,16,.82), rgba(8,20,16,.05) 60%)}
+.area-card div{position:relative;z-index:2;padding:18px}
+.area-card h3{margin:0;font-size:21px}
+.area-card p{margin:2px 0 0;color:#d7e4db;font-size:14px}
+.area-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.area-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px}
+
+/* About / services */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{margin:0 0 10px;font-size:20px}
+.panel p{color:var(--muted);margin:0 0 10px}
+.timeline{list-style:none;margin:14px 0 0;padding:0}
+.timeline li{padding:10px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timeline b{font-size:15px}
+.timeline span{color:var(--muted);font-size:13.5px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc div{background:var(--surface2);border-radius:14px;padding:16px}
+.svc .ic{font-size:24px}
+.svc h4{margin:6px 0 4px;font-family:"Cairo";font-size:16px}
+.svc p{font-size:14px;margin:0}
+
+/* Add unit */
+.addbox{background:var(--navy);color:#fff;border-radius:22px;padding:26px;margin-top:44px}
+.addbox h2{margin:0 0 6px;font-size:26px}
+.addbox>p{color:#cfe0d6;margin:0 0 18px;max-width:640px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px}
+.step b{font-family:"Cairo";display:block;margin-bottom:4px}
+.step span{font-size:14px;color:#cfe0d6}
+form.add{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){form.add{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){form.add{grid-template-columns:1fr}}
+form.add label{font-size:13px;font-weight:700;color:#dbe7e0;display:block}
+form.add input,form.add select,form.add textarea{width:100%;margin-top:5px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 12px;font-size:15px}
+form.add select option{color:#14201c}
+form.add textarea{min-height:74px}
+form.add .full{grid-column:1/-1}
+.form-msg{grid-column:1/-1;display:none;background:rgba(34,193,94,.18);border:1px solid rgba(34,193,94,.5);padding:12px 14px;border-radius:12px;font-weight:700}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+.contact-card .ic{font-size:28px}
+.contact-card h3{margin:8px 0 4px}
+.contact-card p{color:var(--muted);margin:0 0 12px;direction:ltr}
+.contact-card p.rtl{direction:rtl}
+
+footer{margin-top:52px;background:var(--navy);color:#cfe0d6;padding:28px 18px;text-align:center;font-size:14.5px}
+footer b{color:#fff;font-family:"Cairo"}
+
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:27px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+
+/* Modal */
+dialog{border:0;border-radius:20px;padding:0;max-width:640px;width:calc(100% - 28px);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(8,20,16,.6)}
+.modal-img{aspect-ratio:16/9;background:var(--surface2)}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:20px}
+.modal-body h3{margin:0 0 4px;font-size:22px}
+.close-x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" dir="ltr">P</span>
+      <span><b dir="ltr" style="text-align:right;letter-spacing:.2px">Prime Consultation</b><span>بوابتك لبيتك الجديد</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#units">الوحدات</a>
+      <a href="#projects">مشاريع العبور</a>
+      <a href="#areas">المناطق</a>
+      <a href="#about">خدماتنا</a>
+      <a class="btn btn-gold btn-sm" href="#add" style="direction:rtl">اعرض وحدتك</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-bg"><img src="img0.jpg" alt="فيلا فاخرة حديثة في كمبوند سكني"></div>
+  <div class="hero-inner">
+    <div dir="ltr" style="text-align:right;font-family:Cairo,sans-serif;font-weight:800;letter-spacing:1.2px;font-size:13px;color:#e9d5a3;text-transform:uppercase;margin-bottom:10px">Prime Consultation</div>
+    <h1>بوابتك لبيتك الجديد — <em>وحدات مختارة بعناية</em> في أفضل مناطق مصر</h1>
+    <p>بوابتك لبيتك الجاي تبدأ من هنا. في Prime Consultation هتلاقي وحدات مختارة بعناية: شقق وفيلات ومحلات في العبور والشروق والقاهرة الجديدة والعاصمة الإدارية والساحل والسخنة — بأسعار حقيقية وبيانات كاملة لكل وحدة، من غير وسطاء.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#units">تصفح الوحدات ↓</a>
+      <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#areas">استكشف المناطق</a>
+      <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#add">عندك وحدة للبيع؟</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>8 مناطق</b><span>تغطية من العبور لحد البحر الأحمر</span></div>
+      <div class="stat"><b>8 أنواع وحدات</b><span>شقق وفيلات ودوبلكس ومحلات ومكاتب وأراضي</span></div>
+      <div class="stat"><b>استلام فوري</b><span>وحدات جاهزة للسكن والاستلام على طول</span></div>
+      <div class="stat"><b>أنظمة سداد</b><span>خيارات كاش وتقسيط متنوعة حسب كل مشروع</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="searchbar">
+  <div class="search-card" role="search">
+    <div class="wide"><label for="q">ابحث بكلمة (اسم كمبوند، منطقة…)</label><input id="q" type="search" placeholder="مثال: مدينتي، فيلا، دوبلكس…"></div>
+    <div><label for="fArea">المنطقة</label>
+      <select id="fArea"><option value="">كل المناطق</option></select>
+    </div>
+    <div><label for="fType">النوع</label>
+      <select id="fType"><option value="">الكل</option><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>بنتهاوس</option><option>شاليه</option><option>محل تجاري</option><option>مكتب</option><option>أرض</option></select>
+    </div>
+    <div style="display:flex;align-items:end"><button class="btn btn-navy" id="searchBtn" style="width:100%">بحث</button></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- UNITS -->
+  <section id="units">
+    <div class="sec-head">
+      <div>
+        <h2>الوحدات المتاحة</h2>
+        <p>كل وحدة هنا معروضة ببياناتها الكاملة. دوس على أي وحدة للتفاصيل: السعر والمساحة والحالة والوصف.</p>
+      </div>
+      <div class="chips" id="statusChips">
+        <button class="chip active" data-status="">الكل</button>
+        <button class="chip" data-status="للبيع">للبيع</button>
+        <button class="chip" data-status="للإيجار">للإيجار</button>
+        <button class="chip" data-status="استلام فوري">استلام فوري</button>
+      </div>
+    </div>
+    <p id="countLine" style="color:var(--muted);margin:0 0 14px"></p>
+    <div class="grid" id="unitsGrid"></div>
+  </section>
+
+  <!-- PROJECTS SURVEY -->
+  <section id="projects">
+    <div class="sec-head">
+      <div>
+        <h2>مشاريع العبور — برايمري (من المطور مباشرة)</h2>
+        <p>نظرة سريعة على كمبوندات ومولات العبور والعبور الجديدة: أنواع الوحدات المتاحة ومساحاتها وأسعار البداية وخطط السداد ومواعيد الاستلام. دوس على أي مشروع لعرضه بالتفصيل: شكله وتصميمه وموقعه على الخريطة.</p>
+      </div>
+      <div class="chips" id="projChips">
+        <button class="chip active" data-pf="all">الكل</button>
+        <button class="chip" data-pf="res">كمبوندات سكنية</button>
+        <button class="chip" data-pf="mall">مولات تجارية</button>
+      </div>
+    </div>
+    <div class="proj-note">💡 الأسعار اللي تحت دي <b>أسعار بداية</b> لكل نوع وحدة، والمساحات معروضة من الأصغر للأكبر — ولأي استفسار أو تفاصيل أكتر دوس زر <b>«استفسر على واتساب»</b> تحت أي مشروع وهتكلمنا على طول.</div>
+    <p id="projCount" style="color:var(--muted);margin:0 0 14px"></p>
+    <div class="proj-grid" id="projGrid"></div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas">
+    <div class="sec-head">
+      <div>
+        <h2>المناطق المتاحة</h2>
+        <p>التغطية الأساسية على شرق القاهرة والمدن الجديدة، بالإضافة لوحدات مصيفية واستثمارية على البحر.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <a class="area-card" href="#units" data-area-link="القاهرة الجديدة"><img src="img1.jpg" alt="مباني سكنية فاخرة في القاهرة الجديدة"><div><h3>القاهرة الجديدة والتجمع الخامس</h3><p>كمبوندات وشقق وفيلات — قلب الاستثمار العقاري</p></div></a>
+      <a class="area-card" href="#units" data-area-link="العاصمة الإدارية"><img src="img2.jpg" alt="مجمع سكني حديث في العاصمة الإدارية الجديدة"><div><h3>العاصمة الإدارية الجديدة</h3><p>مشروعات سكنية وتجارية في أسرع مدينة نموًا</p></div></a>
+      <a class="area-card" href="#units" data-area-link="العبور"><img src="img3.jpg" alt="كمبوند سكني بحمامات سباحة ومساحات خضراء"><div><h3>العبور والشروق</h3><p>سكن عائلي هادئ بأسعار تنافسية وقرب من كل الخدمات</p></div></a>
+    </div>
+    <div class="area-chips">
+      <span>🏖️ العين السخنة</span><span>🌊 الساحل الشمالي</span><span>🐠 الغردقة والبحر الأحمر</span><span>🏙️ مدينة الشروق</span><span>🏡 مدينة العبور</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><div><h2>خدماتنا</h2><p>شراء وبيع واستثمار — كل خطوة واضحة من أول اختيار الوحدة لحد الاستلام.</p></div></div>
+    <div class="two">
+      <div class="panel">
+        <h3>ليه تشتري أو تبيع من هنا؟</h3>
+        <p>كل وحدة معروضة ببياناتها الكاملة وسعرها الحقيقي، عشان تقارن بين الاختيارات وتختار الوحدة الصح لميزانيتك وهدفك — سكن ولا استثمار — بخطوات واضحة لحد الاستلام.</p>
+        <ul class="timeline">
+          <li><b>أسعار حقيقية</b><span>من غير مبالغة ولا تكاليف مخفية</span></li>
+          <li><b>بيانات كاملة</b><span>السعر والمساحة والحالة معروضة بوضوح لكل وحدة</span></li>
+          <li><b>تحديث مستمر</b><span>الوحدات المتاحة فعلًا هي بس اللي بتظهر على الموقع</span></li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div><div class="ic">🔑</div><h4>شراء وحدة</h4><p>ترشيحات حسب ميزانيتك والمنطقة، ومعاينات منظمة لحد التعاقد.</p></div>
+        <div><div class="ic">📈</div><h4>بيع وحدتك</h4><p>تسعير واقعي وتسويق لوحدتك لعملاء جاهزين للشراء.</p></div>
+        <div><div class="ic">💼</div><h4>استثمار عقاري</h4><p>مقارنة بين المشروعات وأنظمة السداد والعائد المتوقع.</p></div>
+        <div><div class="ic">🤝</div><h4>متابعة لحد الاستلام</h4><p>خطوات واضحة من اختيار الوحدة لحد التعاقد والاستلام.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD UNIT -->
+  <div class="addbox" id="add">
+    <h2>اعرض وحدتك على الموقع</h2>
+    <p>عندك وحدة عايز تبيعها أو تأجرها؟ املأ بياناتها هنا وهيتجهز لك ملخص منظم تقدر تنسخه وتبعته بأي وسيلة — وبعد المراجعة بتتنشر الوحدة على الموقع العام عشان كل العملاء يشوفوها.</p>
+    <div class="steps">
+      <div class="step"><b>١ — املأ بيانات الوحدة</b><span>العنوان والمنطقة والسعر والمساحة وعدد الغرف.</span></div>
+      <div class="step"><b>٢ — انسخ الملخص</b><span>هيظهر ملخص منظم ببيانات الوحدة — انسخه وابعه بأي وسيلة تواصل، ومعاه صور الوحدة.</span></div>
+      <div class="step"><b>٣ — وحدتك بتتنشر</b><span>بعد المراجعة بتتنزل الوحدة على الموقع بصورها وسعرها، والعملاء بيتصفحوا تفاصيلها مباشرة.</span></div>
+    </div>
+    <form class="add" id="addForm">
+      <label>اسم الوحدة *<input required name="title" placeholder="مثال: شقة 180م في كمبوند …"></label>
+      <label>المنطقة *
+        <select required name="area" id="areaSelect">
+          <option value="">اختر المنطقة</option>
+          <option>العبور</option><option>الشروق</option><option>التجمع الخامس</option><option>القاهرة الجديدة</option><option>العاصمة الإدارية</option><option>العين السخنة</option><option>الساحل الشمالي</option><option>الغردقة / البحر الأحمر</option><option>أخرى</option>
+        </select>
+      </label>
+      <label>النوع
+        <select name="type"><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>بنتهاوس</option><option>شاليه</option><option>محل تجاري</option><option>مكتب</option><option>أرض</option></select>
+      </label>
+      <label>السعر (ج.م) *<input required name="price" type="number" min="0" placeholder="مثال: 3500000"></label>
+      <label>المساحة (م²)<input name="size" type="number" min="0" placeholder="مثال: 180"></label>
+      <label>الحالة
+        <select name="status"><option>للبيع</option><option>للإيجار</option><option>استلام فوري</option></select>
+      </label>
+      <label>عدد الغرف<input name="rooms" type="number" min="0" placeholder="3"></label>
+      <label>عدد الحمامات<input name="baths" type="number" min="0" placeholder="2"></label>
+      <label class="full">وصف مختصر<textarea name="desc" placeholder="التشطيب، الدور، الفيو، نظام السداد، موعد الاستلام…"></textarea></label>
+      <div class="form-msg" id="formMsg">✅ الملخص جاهز تحت! انسخه وابعه بأي وسيلة تواصل ومعاه صور الوحدة، وهننشرها على الموقع.</div>
+      <div class="hidden" id="summaryWrap" style="grid-column:1/-1">
+        <label>ملخص الوحدة — جاهز للنسخ والإرسال<textarea id="summaryOut" readonly rows="9"></textarea></label>
+        <button type="button" class="btn btn-wa" id="copyBtn" style="margin-top:10px">📋 انسخ الملخص</button>
+      </div>
+      <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="submit" class="btn btn-gold">جهّز ملخص الوحدة للنشر</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head"><div><h2>جاهز تلاقي وحدتك؟</h2><p>تصفح الوحدات المتاحة دلوقتي، أو اعرض وحدتك للنشر على الموقع — ولأي استفسار أو تفاصيل أكتر كلمنا واتساب على طول.</p></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <a class="btn btn-wa" href="https://wa.me/201060040919?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5L8.4 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 2a9.9 9.9 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2m0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg> استفسر على واتساب — 01060040919</a>
+      <a class="btn btn-navy" href="#units">تصفح الوحدات</a>
+      <a class="btn btn-gold" href="#add">اعرض وحدتك</a>
+    </div>
+    <p style="text-align:center;color:var(--muted);margin-top:16px">📍 التغطية تشمل: العبور، الشروق، التجمع الخامس، القاهرة الجديدة، العاصمة الإدارية، العين السخنة، الساحل الشمالي، والغردقة والبحر الأحمر</p>
+  </section>
+</main>
+
+<footer>
+  <b dir="ltr">Prime Consultation</b> — بوابتك لبيتك الجديد<br>
+  <span style="font-size:13.5px">وحدات للبيع والاستثمار في مصر</span><br>
+  العبور • الشروق • القاهرة الجديدة • العاصمة الإدارية • العين السخنة • الساحل الشمالي • الغردقة
+  <div style="margin-top:14px"><a href="https://wa.me/201060040919?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" rel="noopener" style="color:#7be495;font-weight:800;text-decoration:none">💬 واتساب للاستفسار: <span dir="ltr">01060040919</span></a></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201060040919?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" rel="noopener" aria-label="تواصل على واتساب للاستفسار وتفاصيل أكتر"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5L8.4 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 2a9.9 9.9 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2m0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg></a>
+
+<dialog id="unitDialog">
+  <div style="position:relative">
+    <button class="close-x" id="dlgClose" aria-label="إغلاق">✕</button>
+    <div class="modal-img" id="dlgImg"></div>
+    <div class="modal-body">
+      <h3 id="dlgTitle"></h3>
+      <div class="loc" id="dlgLoc"></div>
+      <div class="price" id="dlgPrice" style="margin:8px 0"></div>
+      <div class="specs" id="dlgSpecs" style="margin-bottom:12px"></div>
+      <p id="dlgDesc" style="color:var(--muted);margin:0 0 16px"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener" style="flex:1">💬 استفسر على واتساب</a>
+        <button class="btn btn-navy" id="dlgCloseBtn" style="flex:1">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="projDialog">
+  <div style="position:relative" class="pd-scroll">
+    <button class="close-x" id="pdClose" aria-label="إغلاق">✕</button>
+    <div class="pd-hero" id="pdMedia"></div>
+    <div class="pd-body">
+      <h3 id="pdTitle" dir="auto"></h3>
+      <div class="dev" id="pdDev" style="color:var(--gold-dark);font-weight:800"></div>
+      <div style="margin-top:8px"><span class="zone" id="pdZone" style="font-size:12.5px;font-weight:800;background:var(--surface2);border-radius:999px;padding:3px 10px;display:inline-block"></span></div>
+
+      <div class="pd-sec">
+        <h4>🏠 الوحدات المتاحة وأسعار البداية</h4>
+        <div id="pdUnits"></div>
+        <p id="pdNote" style="margin-top:8px"></p>
+        <div class="pmeta" id="pdMeta" style="display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14.5px;font-weight:700;margin-top:8px"></div>
+      </div>
+
+      <div class="pd-sec">
+        <h4>🎨 شكل المشروع وتصميمه</h4>
+        <p id="pdDesign"></p>
+      </div>
+
+      <div class="pd-sec hidden" id="pdMasterSec">
+        <h4>🗺️ المخطط العام (Master Plan)</h4>
+        <div id="pdMasterMedia"></div>
+      </div>
+
+      <div class="pd-sec">
+        <h4>📍 موقع المشروع</h4>
+        <div class="pd-box">
+          <a class="pd-loc" id="pdLoc" href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:block"></a>
+          <p id="pdLocSub" style="margin:4px 0 0"></p>
+          <div class="pd-actions">
+            <a class="btn btn-navy btn-sm" id="pdMap" href="#" target="_blank" rel="noopener">📌 افتح في Google Maps — مكان المشروع</a>
+            <a class="btn btn-outline btn-sm" id="pdDir" href="#" target="_blank" rel="noopener">🧭 الاتجاهات للوصول</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pd-actions" style="margin-top:22px">
+        <a class="btn btn-wa" id="pdWa" href="#" target="_blank" rel="noopener" style="flex:2">💬 استفسر على واتساب — تفاصيل أكتر</a>
+        <button class="btn btn-navy" id="pdCloseBtn" style="flex:1">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+var units = []; // الوحدات المنشورة على الموقع — لا توجد وحدات منشورة بعد، وتُضاف عند تحديث الموقع
+var activeStatus = "";
+
+var grid = document.getElementById('unitsGrid');
+var countLine = document.getElementById('countLine');
+var fArea = document.getElementById('fArea');
+var areaSelect = document.getElementById('areaSelect');
+
+// build area filter options from the add-form areas
+for (var i=1;i<areaSelect.options.length;i++){
+  var o=document.createElement('option'); o.textContent=areaSelect.options[i].text; fArea.appendChild(o);
+}
+function fmt(n){ return Number(n).toLocaleString('ar-EG'); }
+function esc(s){ var d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+var WA_NUMBER='201060040919';
+var WA_DISPLAY='01060040919';
+function waLink(msg){ return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg); }
+var WA_SVG='<svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5L8.4 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 2a9.9 9.9 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2m0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2.8.9-3.1-.2-.3A8.2 8.2 0 1 1 12 20.2"/></svg>';
+
+function render(){
+  var q=(document.getElementById('q').value||'').trim();
+  var area=fArea.value, type=document.getElementById('fType').value;
+  var list=units.filter(function(u){
+    if(activeStatus && u.status!==activeStatus) return false;
+    if(area && u.area!==area) return false;
+    if(type && u.type!==type) return false;
+    if(q && (u.title+' '+u.area+' '+u.type+' '+(u.desc||'')).indexOf(q)===-1) return false;
+    return true;
+  });
+  countLine.textContent = units.length===0 ? '' : ('عدد الوحدات المعروضة: '+list.length+' من '+units.length);
+  if(list.length===0){
+    grid.innerHTML = '<div class="empty"><div class="big">🏠</div><h3>'+(units.length===0?'لسه مفيش وحدات منشورة':'لا توجد نتائج مطابقة للبحث')+'</h3><p>'+(units.length===0?'الموقع جاهز وأول وحدات هتنزل هنا قريبًا. لو عندك وحدة عايز تعرضها، املأ نموذج «اعرض وحدتك» تحت وهيتجهز لك ملخصها للنشر.':'جرّب تعديل كلمات البحث أو الفلاتر.')+'</p><a class="btn btn-navy" href="#add">اعرض وحدتك</a></div>';
+    return;
+  }
+  grid.innerHTML='';
+  list.forEach(function(u,idx){
+    var realIdx=units.indexOf(u);
+    var card=document.createElement('article'); card.className='card';
+    var imgHtml = u.img ? '<img src="'+u.img+'" alt="'+esc(u.title)+'">' : '<div class="ph">🏠</div>';
+    card.innerHTML =
+      '<div class="card-img">'+imgHtml+'<span class="badge'+(u.status==='استلام فوري'?' gold':'')+'">'+esc(u.status)+'</span></div>'+
+      '<div class="card-body"><h3>'+esc(u.title)+'</h3><div class="loc">📍 '+esc(u.area)+' • '+esc(u.type)+'</div>'+
+      '<div class="price">'+fmt(u.price)+' ج.م</div>'+
+      '<div class="specs">'+(u.size?'<span>📐 '+u.size+' م²</span>':'')+(u.rooms?'<span>🛏️ '+u.rooms+' غرف</span>':'')+(u.baths?'<span>🚿 '+u.baths+' حمام</span>':'')+'</div>'+
+      '<div class="card-actions"><button class="btn btn-navy btn-sm" data-view="'+realIdx+'">التفاصيل الكاملة</button><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+waLink('مرحبًا، عايز استفسر عن تفاصيل أكتر عن: '+u.title+' ('+u.area+')')+'">'+WA_SVG+' واتساب</a></div></div>';
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('[data-view]').forEach(function(b){
+    b.addEventListener('click',function(){ openUnit(Number(b.getAttribute('data-view'))); });
+  });
+}
+
+var dlg=document.getElementById('unitDialog');
+function openUnit(i){
+  var u=units[i]; if(!u) return;
+  document.getElementById('dlgTitle').textContent=u.title;
+  document.getElementById('dlgLoc').textContent='📍 '+u.area+' • '+u.type+' • '+u.status;
+  document.getElementById('dlgPrice').textContent=fmt(u.price)+' ج.م';
+  document.getElementById('dlgSpecs').innerHTML=(u.size?'<span>📐 المساحة: '+u.size+' م²</span>':'')+(u.rooms?'<span>🛏️ '+u.rooms+' غرف</span>':'')+(u.baths?'<span>🚿 '+u.baths+' حمام</span>':'');
+  document.getElementById('dlgDesc').textContent=u.desc||'التفاصيل الكاملة عن التشطيب ونظام السداد وموعد الاستلام بتتحدث مع بيانات الوحدة هنا على الموقع.';
+  document.getElementById('dlgWa').href=waLink('مرحبًا، عايز استفسر عن تفاصيل أكتر عن: '+u.title+' ('+u.area+')');
+  document.getElementById('dlgImg').innerHTML= u.img ? '<img src="'+u.img+'" alt="'+esc(u.title)+'">' : '<div style="height:100%;display:grid;place-items:center;font-size:56px">🏠</div>';
+  if(dlg.showModal) dlg.showModal();
+}
+document.getElementById('dlgClose').addEventListener('click',function(){ dlg.close(); });
+document.getElementById('dlgCloseBtn').addEventListener('click',function(){ dlg.close(); });
+dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+
+document.getElementById('statusChips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  this.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+  b.classList.add('active'); activeStatus=b.getAttribute('data-status')||''; render();
+});
+document.getElementById('searchBtn').addEventListener('click',function(){ render(); document.getElementById('units').scrollIntoView({behavior:'smooth'}); });
+['q','fArea','fType'].forEach(function(id){ document.getElementById(id).addEventListener('change',render); });
+document.getElementById('q').addEventListener('input',render);
+
+document.querySelectorAll('[data-area-link]').forEach(function(a){
+  a.addEventListener('click',function(){ fArea.value=a.getAttribute('data-area-link'); render(); });
+});
+
+// Add-unit form: builds a tidy copyable summary of the unit's details (nothing is sent anywhere from the page)
+document.getElementById('addForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(this);
+  function line(label,val){ return val ? (label+': '+val+'\n') : ''; }
+  var text='Prime Consultation — بوابتك لبيتك الجديد\nطلب نشر وحدة عقارية\n——————————\n'
+    + line('الوحدة', f.get('title'))
+    + line('المنطقة', f.get('area'))
+    + line('النوع', f.get('type'))
+    + line('الحالة', f.get('status'))
+    + line('السعر (ج.م)', f.get('price') ? fmt(f.get('price')) : '')
+    + line('المساحة (م²)', f.get('size'))
+    + line('الغرف', f.get('rooms'))
+    + line('الحمامات', f.get('baths'))
+    + line('الوصف', f.get('desc'));
+  var out=document.getElementById('summaryOut');
+  out.value=text;
+  document.getElementById('summaryWrap').classList.remove('hidden');
+  document.getElementById('formMsg').style.display='block';
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var out=document.getElementById('summaryOut');
+  var btn=this;
+  function done(){ btn.textContent='✅ تم النسخ'; setTimeout(function(){ btn.textContent='📋 انسخ الملخص'; },2000); }
+  out.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(out.value).then(done,done); }
+  else { try{ document.execCommand('copy'); }catch(err){} done(); }
+});
+
+// ===== Obour primary projects — simplified overview (unit types + starting prices) =====
+var projects = [
+ // ---------- Residential & mixed-use compounds ----------
+ {k:'res',name:'Majaz',dev:'Arabisk Development',zone:'العبور الجديدة',loc:'الحي 25 — على محور R2',t:[['شقق','125 – 195 م²','2,250,000']],pay:'مقدم 10% — تقسيط حتى 8 سنوات',del:'2030'},
+ {k:'res',name:'Citalia',dev:'Valero Developments',zone:'العبور الجديدة',loc:'جولدن سكوير — على شارع 90',t:[['غرفتين','95 – 110 م²','2,525,000'],['3 غرف','125 – 165 م²','']],pay:'مقدم من 10% — تقسيط حتى 7.5 سنة',del:''},
+ {k:'res',name:'Canary',dev:'Ouda Developments',zone:'العبور الجديدة',loc:'الحي 25 — قرب الدائري الأوسط وبيت الوطن',t:[['استوديو','من 70 م²',''],['غرفتين','من 80 م²',''],['3 غرف','من 110 م²',''],['دوبلكس','حتى 355 م²','']],from:'2,000,000',pay:'مقدم من 5% — تقسيط حتى 10 سنوات بدون فوائد',del:'2030'},
+ {k:'res',name:'Town Ten (Town 10)',dev:'Mazaya Developments',zone:'العبور الجديدة',loc:'محور خط 10 — العرابي الجديدة',t:[['شقق سكنية','70 – 227 م²','1,800,000'],['شقق فندقية','من 60 م²','2,310,000'],['محلات','من 45 م²','1,732,500']],pay:'مقدم من 5% — تقسيط حتى 8 سنوات',del:'2029'},
+ {k:'res',name:'Cava Residence (Kava)',dev:'PRAX Developments + Asas Taba',zone:'العبور الجديدة',loc:'بين شارعي 90 — محور الشباب',t:[['استوديو','من 70 م²','1,610,000'],['شقق','120 – 195 م²','2,700,000'],['دوبلكس','','']],pay:'مقدم 10% — تقسيط حتى 8 سنوات',del:'2029'},
+ {k:'res',name:'Viale Residence',dev:'MRS Developments',zone:'العبور الجديدة',loc:'أمام إدارة مرور العبور الجديدة — الدائري الأوسط',t:[['غرفة','60 م²','1,380,000'],['غرفتين','100 – 120 م²',''],['3 غرف','130 – 140 م²','']],pay:'مقدم 5% — تقسيط 8 سنوات بدون فوائد',del:'2029'},
+ {k:'res',name:'Comuna Residence',dev:'Matter Makers Developments',zone:'العبور الجديدة',loc:'بين الدائري الأوسط والدائري الإقليمي',t:[['غرفتين','110 – 125 م²','1,980,000'],['3 غرف','140 – 165 م²',''],['4 غرف','189 م²',''],['دوبلكس','236 – 292 م²','']],pay:'مقدم 10% — تقسيط حتى 7 سنوات',del:''},
+ {k:'res',name:'Moment Community',dev:'Reflect Developments',zone:'العبور / العبور الجديدة',loc:'محور خط 10 — بين العبور والعبور الجديدة',t:[['غرفتين','118 م²',''],['3 غرف','138 – 167 م²','']],from:'1,965,600',pay:'مقدم من 15% — تقسيط 7 سنوات',del:'2029'},
+ {k:'res',name:'Mirissa (Merissa)',dev:'RG Developments',zone:'العبور الجديدة',loc:'جولدن سكوير — شارع 70 الرئيسي',t:[['غرفتين','114 – 132 م²','3,009,200'],['3 غرف','148 – 175 م²','']],pay:'مقدم 10% — تقسيط حتى 8 سنوات',del:'خلال 3 سنوات من التعاقد'},
+ {k:'res',name:'NOA Residence',dev:'Al Ashraaf Developments',zone:'العبور',loc:'الحي الخامس',t:[['استوديو Float','109 م²','4,000,000'],['فيلات','220 – 253 م²','9,000,000']],pay:'مقدم من 15% — تقسيط حتى 7 سنوات',del:'2029'},
+ {k:'res',name:'Reveal',dev:'Al Ashraaf Developments',zone:'العبور',loc:'الحي السادس — محور العبور الرئيسي، قرب كارفور',t:[['غرفة','47 م²',''],['غرفتين','120 – 125 م²',''],['3 غرف','159 – 177 م²','']],from:'1,536,332',pay:'مقدم 15% — تقسيط حتى 6 سنوات',del:''},
+ {k:'res',name:'Serenity Residence',dev:'Al Ashraaf Developments',zone:'العبور',loc:'الحي الخامس — شارع سميرة موسى',t:[['شقق غرفتين','من 64 م²',''],['شقق 3 غرف','',''],['بنتهاوس ودوبلكس','','']],ask:1,pay:'',del:''},
+ {k:'res',name:'Golf City El Obour',dev:'Egyptian Engineers Companies Group (Zaghloul Holdings)',zone:'العبور',loc:'مدخل المدينة — قرب كارفور',t:[['شقق','','5,740,000'],['تاون هاوس','215 – 232 م²','13,400,000'],['توين هاوس','274 م²','18,990,000'],['فيلات','حتى 500 م²','']],pay:'مقدم 10% — تقسيط 6 سنوات',del:'وحدات جاهزة — استلام فوري'},
+ {k:'res',name:'Rock Ville',dev:'El Batal / Rock Developments',zone:'العبور',loc:'الحي الخامس — فيلات فقط',t:[['تاون هاوس','من 225 م²',''],['توين هاوس','228 – 278 م²',''],['فيلات','325 – 533 م²','']],ask:1,pay:'مقدم 5% — تقسيط 7 سنوات بدون فوائد',del:'2027'},
+ {k:'res',name:'The Que Gardens (Murtaqa)',dev:'Murtaqa Developments',zone:'العبور',loc:'مدخل العبور — طريق القاهرة – الإسماعيلية، بجوار كارفور',t:[['فيلات 4 غرف','240 – 265 م²','18,800,000'],['فيلات 5 – 6 غرف','315 – 525 م²','']],pay:'مقدم 10% — تقسيط 6 سنوات',del:'2028'},
+ {k:'res',name:'Glory Gardens',dev:'Eagle Group Developments',zone:'العبور الجديدة',loc:'خط 10 — قرب الدائري الأوسط',t:[['شقق','73 – 200 م²','1,650,000']],pay:'مقدم 10% — تقسيط حتى 7 سنوات',del:'2028'},
+ {k:'res',name:'Waad',dev:'Kayan Real Estate',zone:'العبور الجديدة',loc:'حي الحرية',t:[['شقق 3 غرف','140 – 205 م²','3,580,000'],['دوبلكس','389 م²','8,200,000']],pay:'',del:'2029'},
+ {k:'res',name:'ORO Obour',dev:'Ava Mina Group',zone:'العبور',loc:'الحي السادس — منطقة الفيلات، قرب كارفور',t:[['توين هاوس','302 – 391 م²',''],['فيلا مستقلة','500 م²','25,500,000']],from:'14,000,000',pay:'مقدم 10% — تقسيط حتى 7 سنوات',del:'2026'},
+ {k:'res',name:'Reflect Compound',dev:'Reflect Developments',zone:'العبور / العبور الجديدة',loc:'العبور الجديدة',t:[['شقق','من 60 م²','']],ask:1,pay:'مقدم 10% — تقسيط 7 سنوات',del:''},
+ {k:'res',name:'O Jade',dev:'Reflect Developments',zone:'العبور',loc:'الحي السابع — الحزام الأخضر',t:[['غرفتين','111 – 155 م²',''],['3 غرف','155 – 222 م²',''],['دوبلكس','حتى 222 م²','']],from:'2,553,000',pay:'مقدم 25% — تقسيط حتى 5 سنوات',del:'2027 — تشطيب كامل'},
+ {k:'res',name:'Flow Park Residence',dev:'Flow Developments',zone:'العبور',loc:'مدينة العبور',t:[['غرفة','72 – 98 م²','2,200,000'],['غرفتين','104 – 131 م²','3,000,000'],['3 غرف','140 – 180 م²','3,900,000']],pay:'مقدم من 15% — تقسيط حتى 7 سنوات',del:''},
+ {k:'res',name:'Lagonza Residence',dev:'RED IN Developments',zone:'العبور',loc:'مدينة العبور',t:[['شقق واستوديوهات','100 – 160 م²','3,000,000'],['دوبلكس وبنتهاوس','','']],pay:'مقدم 10% — تقسيط 7 سنوات',del:''},
+ {k:'res',name:'Lake House',dev:'Brevan Developments',zone:'العبور',loc:'مدينة العبور',t:[['شقق','155 – 173 م²','3,435,829'],['دوبلكس','','']],pay:'',del:'2028'},
+ {k:'res',name:'مشروعات سكنية أخرى في العبور',dev:'مطورون متعددون',zone:'العبور',loc:'مناطق متفرقة',t:[],note:'منها Turath وOkardia وHeliopolis Hills في منطقة العرابي — أنواع الوحدات والأسعار والتفاصيل عند الاستفسار.'},
+ // ---------- Commercial / mixed-use malls ----------
+ {k:'mall',name:'CIRCLE 9 Mall',dev:'Valero Developments',zone:'العبور',loc:'الحي الترفيهي — أمام دار مصر',t:[['محلات','من 23 م²','1,837,500'],['عيادات ومراكز طبية','34 – 100 م²','1,870,000']],pay:'مقدم من 15% — تقسيط حتى 4 سنوات',del:'تم التسليم — استلام فوري'},
+ {k:'mall',name:'White Mall',dev:'Valero Developments',zone:'العبور',loc:'الحي الثامن — محور الزهور',t:[['محلات وعيادات','من 24 م²','1,725,000']],pay:'مقدم 10% — تقسيط حتى 5 سنوات',del:''},
+ {k:'mall',name:'Quest City / Quest Towers',dev:'Memaar Al Ashraaf',zone:'العبور',loc:'ميدان أحمد عرابي — محور العبور الرئيسي',t:[['محلات','من 38 م²',''],['مكاتب','من 59 م²',''],['عيادات','من 73 م²',''],['وحدات فندقية','','']],from:'3,400,000',pay:'مقدم 20% — تقسيط حتى 5 سنوات بدون فوائد',del:'2027'},
+ {k:'mall',name:'NXT (Next) Mall',dev:'Memaar Al Ashraaf',zone:'العبور',loc:'مدينة العبور',t:[['محلات','من 27 م²',''],['مكاتب','من 55 م²',''],['عيادات','من 55 م²','']],from:'2,500,000',pay:'',del:'2027'},
+ {k:'mall',name:'Jazb / Jazzab Plaza',dev:'Memaar Al Ashraaf',zone:'العبور الجديدة',loc:'طريق 100 — بين بيت الوطن وسكن مصر',t:[['وحدات تجارية وإدارية وطبية','من 19 م²','1,102,000'],['محلات','','2,165,000']],pay:'مقدم من 15% — تقسيط حتى 5 سنوات',del:'2028'},
+ {k:'mall',name:'Step Mall',dev:'Memaar Al Ashraaf',zone:'العبور الجديدة',loc:'طريق بلبيس × خط 10 — بجوار سكن مصر',t:[['محلات ومكاتب وعيادات','20 – 88 م²','2,052,751']],pay:'مقدم 20% — تقسيط حتى 5 سنوات',del:'2026'},
+ {k:'mall',name:'ICON Mall',dev:'Memaar Al Ashraaf',zone:'العبور الجديدة',loc:'الحي 14',t:[['محلات','من 15 م²',''],['مكاتب','من 41 م²','']],ask:1,pay:'',del:'2028'},
+ {k:'mall',name:'Bazar Mall',dev:'Reflect Developments',zone:'العبور',loc:'الحي التاسع — شارع البستان',t:[['محلات','18 – 75 م²',''],['عيادات','50 – 120 م²',''],['مكاتب','','']],from:'1,805,000',pay:'مقدم من 10% — تقسيط حتى 5 سنوات بدون فوائد',del:'2028'},
+ {k:'mall',name:'Infinity Mall',dev:'Reflect Developments',zone:'العبور',loc:'الحي التاسع — محور نجيب محفوظ',t:[['وحدات تجارية وإدارية وطبية','','5,735,000']],pay:'مقدم 50% — تقسيط سنتين بدون فوائد',del:'جاهز — استلام فوري'},
+ {k:'mall',name:'Gate 9 Mall',dev:'Centro Real Estate',zone:'العبور',loc:'الحي التاسع — بين شارع الثقافة وشارع الجامعة',t:[['تجاري','من 18 م²','2,550,000'],['إداري','45 – 250 م²','2,800,000'],['طبي','من 20 م²','']],from:'1,222,500',pay:'مقدم من 5% — تقسيط حتى 10 سنوات',del:'خلال 3 سنوات'},
+ {k:'mall',name:'Nine Mall (N9)',dev:'Crete Developments',zone:'العبور',loc:'الحي التاسع — شارع الثقافة',t:[['محلات','17 – 250 م²','1,224,000']],pay:'بدون مقدم (0%) — تقسيط 6 سنوات بدون فوائد',del:''},
+ {k:'mall',name:'Zone 8 Mall',dev:'KDG Developments',zone:'العبور',loc:'الحي الثامن',t:[['محلات أرضي','من 27 م²','5,373,000'],['محلات أول','من 32 م²','3,840,000'],['إداري وطبي','من 50 م²','4,500,000']],pay:'مقدم 15% — تقسيط حتى 6 سنوات بدون فوائد',del:''},
+ {k:'mall',name:'Verto Mall',dev:'ASWAQ Developments',zone:'العبور',loc:'مباشرة على خط 10',t:[['تجاري وإداري وطبي','','']],ask:1,pay:'مقدم 10% — تقسيط حتى 6 سنوات',del:''},
+ {k:'mall',name:'Eden Plaza Mall',dev:'RG Developments',zone:'العبور',loc:'الحي التاسع — شارع عباس العقاد',t:[['محلات','19 – 72 م²',''],['عيادات ومكاتب','43 – 125 م²','1,045,000']],pay:'مقدم 10% — تقسيط حتى 6 سنوات',del:''},
+ {k:'mall',name:'Plus Mall (Plus New Obour)',dev:'RED IN Developments',zone:'العبور الجديدة',loc:'حي الفيلات — قرب جولدن سكوير',t:[['تجاري وإداري وطبي','37 – 145 م²','']],ask:1,pay:'',del:'2028'},
+ {k:'mall',name:'مولات أخرى تُسوَّق في العبور',dev:'مطورون متعددون',zone:'العبور / العبور الجديدة',loc:'مواقع متفرقة',t:[['O-PAL — محلات','39 – 65 م²','3,700,000']],note:'ومولات أخرى: OBO Mall Downtown — First Mall — Selekt — Velvet — Naseej — Que Levard — GDA Mall — Zone Plaza — Serenity Walk — SIA Town. الأسعار والتفاصيل عند الاستفسار.'}
+];
+
+var projFilter='all';
+var projGrid=document.getElementById('projGrid');
+var projCount=document.getElementById('projCount');
+function renderProjects(){
+  var list=projects.filter(function(p){ return projFilter==='all' || p.k===projFilter; });
+  var resN=projects.filter(function(p){return p.k==='res'}).length;
+  var mallN=projects.filter(function(p){return p.k==='mall'}).length;
+  projCount.textContent='عدد المشاريع: '+projects.length+' ('+resN+' سكني ومختلط + '+mallN+' تجاري)';
+  projGrid.innerHTML='';
+  list.forEach(function(p){
+    var gi=projects.indexOf(p);
+    var card=document.createElement('article'); card.className='pcard'; card.setAttribute('data-proj',gi); card.setAttribute('tabindex','0'); card.setAttribute('role','button'); card.setAttribute('aria-label','عرض تفاصيل مشروع '+p.name);
+    var rows=(p.t||[]).map(function(r){
+      return '<div class="urow"><span class="ut">'+esc(r[0])+'</span>'
+        +(r[1]?'<span class="us">'+esc(r[1])+'</span>':'')
+        +(r[2]?'<span class="up">يبدأ من '+esc(r[2])+' ج.م</span>':'')+'</div>';
+    }).join('');
+    var meta='';
+    if(p.from) meta+='<span>💰 الأسعار تبدأ من '+esc(p.from)+' ج.م</span>';
+    if(p.pay) meta+='<span>💳 '+esc(p.pay)+'</span>';
+    if(p.del) meta+='<span>🗓️ الاستلام: '+esc(p.del)+'</span>';
+    if(p.ask) meta+='<span>💬 الأسعار والتفاصيل عند الاستفسار</span>';
+    var waMsg='مرحبًا، عايز استفسر عن تفاصيل أكتر عن مشروع '+p.name+' في '+p.zone+(p.loc?' — '+p.loc:'');
+    var cardMapUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.zone+' مدينة العبور مصر');
+    card.innerHTML='<div><h3 dir="auto">'+esc(p.name)+'</h3><div class="dev">'+esc(p.dev)+'</div></div>'
+      +'<span class="zone">'+(p.k==='res'?'🏡 سكني / مختلط':'🏬 تجاري')+' — '+esc(p.zone)+'</span>'
+      +(p.loc?'<a class="ploc" href="'+cardMapUrl+'" target="_blank" rel="noopener" style="text-decoration:none" title="افتح موقع المشروع على Google Maps">📍 '+esc(p.loc)+' 📌</a>':'')
+      +(rows?'<div class="urows">'+rows+'</div>':'')
+      +(p.note?'<p class="pnote">'+esc(p.note)+'</p>':'')
+      +(meta?'<div class="pmeta">'+meta+'</div>':'')
+      +'<button type="button" class="details-link">عرض التفاصيل الكاملة — الشكل والموقع والمخطط ←</button>'
+      +'<div class="wa-action"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+waLink(waMsg)+'">'+WA_SVG+' استفسر على واتساب — تفاصيل أكتر</a></div>';
+    card.addEventListener('click',function(e){ if(e.target.closest('a')) return; openProject(gi); });
+    card.addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.target.closest('a')) openProject(gi); });
+    projGrid.appendChild(card);
+  });
+}
+
+// ===== Project detail view =====
+var pdDlg=document.getElementById('projDialog');
+function unitRowsHtml(p){
+  return (p.t||[]).map(function(r){
+    return '<div class="urow" style="display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px"><span style="font-weight:800;min-width:96px">'+esc(r[0])+'</span>'
+      +(r[1]?'<span style="color:var(--muted)">'+esc(r[1])+'</span>':'')
+      +(r[2]?'<span style="margin-inline-start:auto;font-weight:800">يبدأ من '+esc(r[2])+' ج.م</span>':'')+'</div>';
+  }).join('');
+}
+function projDesign(p){
+  var types=(p.t||[]).map(function(r){return r[0]}).join('، ');
+  if(p.k==='mall'){
+    return 'مول تجاري بتصميم عصري في '+p.zone+'، مخصص للأنشطة التجارية والإدارية والطبية'+(types?' ويضم: '+types:'')+'. الواجهات حديثة والمداخل واضحة على الشوارع الرئيسية المحيطة، بما يناسب المحلات والمكاتب والعيادات الباحثة عن موقع ظاهر وحركة عملاء مستمرة.';
+  }
+  return 'مشروع سكني بتصميم عصري في '+p.zone+'، يضم وحدات بأنواع ومساحات متنوعة'+(types?' تشمل: '+types:'')+'، بما يناسب الأسر الباحثة عن سكن هادئ داخل مدينة العبور. التوزيع العام للمشروعات من هذا النوع يعتمد على عمارات أو فيلات بواجهات حديثة تتوسطها مساحات مفتوحة وطرق داخلية منظمة.';
+}
+function openProject(i){
+  var p=projects[i]; if(!p) return;
+  var isMall=p.k==='mall';
+  // صور المشروع: تُعرض فقط لو متاحة مواد منشورة خاصة بالمشروع نفسه (p.img) — غير كده المكان يفضل فاضي من غير أي بديل
+  var media=document.getElementById('pdMedia');
+  if(p.img){
+    media.innerHTML='<figure style="margin:0"><img src="'+esc(p.img)+'" alt="صور مشروع '+esc(p.name)+'" style="width:100%;aspect-ratio:16/8;object-fit:cover;display:block"></figure>';
+    media.classList.remove('hidden');
+  } else { media.innerHTML=''; media.classList.add('hidden'); }
+  // الماستر بلان: يُعرض فقط لو متاح مخطط منشور خاص بالمشروع (p.master) — غير كده القسم يفضل فاضي ومخفي
+  var mSec=document.getElementById('pdMasterSec');
+  var mMedia=document.getElementById('pdMasterMedia');
+  if(p.master){
+    mMedia.innerHTML='<img src="'+esc(p.master)+'" alt="المخطط العام Master Plan لمشروع '+esc(p.name)+'" style="width:100%;border-radius:14px;display:block">';
+    mSec.classList.remove('hidden');
+  } else { mMedia.innerHTML=''; mSec.classList.add('hidden'); }
+  document.getElementById('pdTitle').textContent=p.name;
+  document.getElementById('pdDev').textContent=p.dev;
+  document.getElementById('pdZone').textContent=(isMall?'🏬 تجاري':'🏡 سكني / مختلط')+' — '+p.zone;
+  document.getElementById('pdUnits').innerHTML=unitRowsHtml(p)||'<p style="color:var(--muted);margin:0">أنواع الوحدات والأسعار عند الاستفسار.</p>';
+  document.getElementById('pdNote').textContent=p.note||'';
+  var meta='';
+  if(p.from) meta+='<span>💰 الأسعار تبدأ من '+esc(p.from)+' ج.م</span>';
+  if(p.pay) meta+='<span>💳 '+esc(p.pay)+'</span>';
+  if(p.del) meta+='<span>🗓️ الاستلام: '+esc(p.del)+'</span>';
+  if(p.ask) meta+='<span>💬 الأسعار والتفاصيل عند الاستفسار</span>';
+  document.getElementById('pdMeta').innerHTML=meta;
+  document.getElementById('pdDesign').textContent=projDesign(p);
+  var waMsg='مرحبًا، عايز استفسر عن تفاصيل أكتر عن مشروع '+p.name+' في '+p.zone+(p.loc?' — '+p.loc:'');
+  document.getElementById('pdWa').href=waLink(waMsg);
+  var q=encodeURIComponent(p.name+' '+p.zone+' مدينة العبور مصر');
+  var mapUrl='https://www.google.com/maps/search/?api=1&query='+q;
+  var locEl=document.getElementById('pdLoc');
+  locEl.href=mapUrl;
+  locEl.innerHTML='📍 '+(p.loc||p.zone)+' <span style="color:var(--gold-dark);font-size:13.5px;font-weight:800">— دوس هنا لفتح الموقع على Google Maps 📌</span>';
+  document.getElementById('pdLocSub').textContent='المنطقة: '+p.zone+' — مدينة العبور، مصر. الضغط على العنوان أو زر الخرائط بيفتح Google Maps مباشرة وعليها مكان المشروع متعلّم بـ pin.';
+  document.getElementById('pdMap').href=mapUrl;
+  document.getElementById('pdDir').href='https://www.google.com/maps/dir/?api=1&destination='+q;
+  if(pdDlg.showModal) pdDlg.showModal();
+}
+document.getElementById('pdClose').addEventListener('click',function(){ pdDlg.close(); });
+document.getElementById('pdCloseBtn').addEventListener('click',function(){ pdDlg.close(); });
+pdDlg.addEventListener('click',function(e){ if(e.target===pdDlg) pdDlg.close(); });
+document.getElementById('projChips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  this.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+  b.classList.add('active'); projFilter=b.getAttribute('data-pf'); renderProjects();
+});
+renderProjects();
+
+render();
+</script>
+</body>
+</html>
