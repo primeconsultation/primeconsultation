@@ -344,6 +344,38 @@ button[data-compare].on{background:var(--gold);color:#fff;border-color:var(--gol
 .pcard.carnival-card{border:2px solid var(--gold);box-shadow:0 8px 26px rgba(185,151,91,.28)}
 .carnival-note{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#e6efe9;border:1.5px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:15px;margin-bottom:16px;line-height:1.75}
 .carnival-note b{color:#e9d5a3}
+
+/* ===== Qualification bot (مساعد Prime Consultation) ===== */
+.qb-float{position:fixed;bottom:88px;inset-inline-start:18px;z-index:61;height:58px;border-radius:999px;border:0;background:var(--navy);color:#e9d5a3;display:inline-flex;align-items:center;gap:8px;padding:0 18px;font-weight:900;font-size:14.5px;font-family:inherit;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.qb-float:hover{background:var(--navy2)}
+.qb-float svg{flex-shrink:0}
+@media(max-width:560px){.qb-float{width:58px;padding:0;justify-content:center}.qb-float span{display:none}}
+.qb-panel{position:fixed;bottom:158px;inset-inline-start:18px;z-index:62;width:min(384px,calc(100vw - 24px));height:min(580px,calc(100dvh - 176px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:none;flex-direction:column;overflow:hidden}
+.qb-panel.open{display:flex}
+.qb-head{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.qb-head .qb-ava{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#14201c;display:grid;place-items:center;flex-shrink:0}
+.qb-head b{font-family:"Cairo",sans-serif;font-size:16px;line-height:1.2;display:block}
+.qb-head small{color:#cfe0d6;font-size:12px;line-height:1.2;display:block}
+.qb-head .qb-x{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:19px;cursor:pointer;min-height:36px;width:36px;border-radius:50%}
+.qb-head .qb-restart{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:12px;font-weight:700;cursor:pointer;min-height:32px;padding:2px 10px;border-radius:999px}
+.qb-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.qb-msg{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.qb-msg.bot{background:var(--surface);border:1px solid var(--line);border-start-start-radius:4px;align-self:flex-start}
+.qb-msg.user{background:var(--navy);color:#fff;border-start-end-radius:4px;align-self:flex-end}
+.qb-msg.suggest{background:color-mix(in srgb, var(--gold) 14%, var(--surface));border:1px dashed var(--gold);align-self:flex-start}
+.qb-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 4px;background:var(--surface);flex-shrink:0}
+.qb-chips:empty{padding:0}
+.qb-chip{border:1.5px solid var(--gold);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px}
+.qb-chip:hover{background:color-mix(in srgb, var(--gold) 16%, var(--surface))}
+.qb-chip.skip{border-color:var(--line);color:var(--muted)}
+.qb-input{display:flex;gap:8px;padding:10px 12px 12px;background:var(--surface);flex-shrink:0}
+.qb-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14.5px;background:var(--surface);color:var(--ink);min-height:44px}
+.qb-input input:focus{outline:2px solid var(--gold);outline-offset:0}
+.qb-send{background:var(--gold);color:#fff;border:0;border-radius:999px;padding:0 20px;font-weight:900;font-size:14.5px;cursor:pointer;min-height:44px}
+.qb-send:hover{background:var(--gold-dark)}
+.qb-cta{display:block;text-align:center;background:var(--wa);color:#fff;font-weight:900;font-size:15.5px;text-decoration:none;border-radius:14px;padding:13px 14px;margin-top:4px}
+.qb-cta:hover{filter:brightness(1.05)}
+
 </style>
 </head>
 <body>
@@ -1979,5 +2011,188 @@ renderCarnival();
 
 render();
 </script>
+
+<!-- ===== Qualification bot (مساعد Prime Consultation) ===== -->
+<button type="button" class="qb-float" id="qbFloat" aria-label="اتكلم مع مساعد Prime Consultation — أسئلة سريعة ونوصلك بفريق المبيعات">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4 2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-4.6 3.9A1 1 0 0 1 2 21.1V4a2 2 0 0 1 2-2zm3 6.5A1.5 1.5 0 1 0 7 11a1.5 1.5 0 0 0 0-3zm5 0A1.5 1.5 0 1 0 12 11a1.5 1.5 0 0 0 0-3zm5 0A1.5 1.5 0 1 0 17 11a1.5 1.5 0 0 0 0-3z"/></svg>
+  <span>مساعد Prime</span>
+</button>
+
+<div class="qb-panel" id="qbPanel" role="dialog" aria-label="مساعد Prime Consultation لتأهيل العملاء">
+  <div class="qb-head">
+    <span class="qb-ava"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.4-.9.8-1.4 2-1.4 3.1V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1.5c0-1.1-.5-2.3-1.4-3.1C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7zM9 22h6v1.5a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5V22z" opacity=".95"/></svg></span>
+    <span><b>مساعد Prime Consultation</b><small>أسئلة سريعة ونوصّلك بفريق المبيعات</small></span>
+    <button type="button" class="qb-restart" id="qbRestart">ابدأ من جديد</button>
+    <button type="button" class="qb-x" id="qbClose" aria-label="إغلاق المحادثة">✕</button>
+  </div>
+  <div class="qb-msgs" id="qbMsgs"></div>
+  <div class="qb-chips" id="qbChips"></div>
+  <form class="qb-input" id="qbForm">
+    <input type="text" id="qbText" autocomplete="off" placeholder="اكتب ردك هنا…">
+    <button type="submit" class="qb-send">إرسال</button>
+  </form>
+</div>
+
+<script>
+/* ===== Qualification bot — مساعد Prime Consultation ===== */
+(function(){
+  var WA='201060040919';
+  var panel=document.getElementById('qbPanel'),
+      floatBtn=document.getElementById('qbFloat'),
+      msgs=document.getElementById('qbMsgs'),
+      chipsBox=document.getElementById('qbChips'),
+      form=document.getElementById('qbForm'),
+      input=document.getElementById('qbText');
+  if(!panel||!floatBtn) return;
+
+  var AREA_NAMES=(typeof AREAS!=='undefined')?AREAS.map(function(a){return a.name;}):['مدينة العبور','مدينة الشروق','طريق السويس ونيو هليوبوليس','مدينة بدر','القاهرة الجديدة','البحر الأحمر','العاصمة الإدارية الجديدة','العين السخنة','الساحل الشمالي','المستقبل سيتي','مشاريع أخرى'];
+
+  var STEPS=[
+    {key:'name',   label:'الاسم',            q:'أهلاً بيك في Prime Consultation 👋\nأنا المساعد الذكي، هسألك كام سؤال سريع ورا بعض عشان نفهم طلبك بالكامل ونوصّله لفريق المبيعات جاهز.\nنبدأ: اسم حضرتك إيه؟', type:'text', ph:'اكتب اسمك'},
+    {key:'phone',  label:'رقم الموبايل',      q:'رقم الموبايل اللي نتواصل معاك عليه؟ (يفضّل رقم شغال عليه واتساب)', type:'text', ph:'01xxxxxxxxx', skip:1},
+    {key:'usage',  label:'نوع الاستخدام',     q:'بتدور على وحدة سكنية ولا تجارية / إدارية / طبية؟', type:'chips', options:['سكني','تجاري','إداري','طبي'], skip:1},
+    {key:'area',   label:'المنطقة المفضلة',   q:'إيه المنطقة المفضلة ليك؟', type:'chips', options:AREA_NAMES, skip:1},
+    {key:'utype',  label:'نوع الوحدة',        q:'نوع الوحدة اللي بتدور عليها؟', type:'chips', options:['شقق','فيلات','دوبلكس','بنتهاوس','شاليهات','محلات','مكاتب','عيادات'], skip:1},
+    {key:'rooms',  label:'عدد الغرف والمساحة', q:'عدد الغرف والمساحة التقريبية اللي في بالك؟ (مثال: 3 غرف — حوالي 150م)', type:'text', ph:'مثال: 3 غرف — 150م', skip:1},
+    {key:'budget', label:'الميزانية التقريبية', q:'الميزانية التقريبية في حدود كام؟ اختار نطاق أو اكتب الرقم بنفسك.', type:'chips', options:['أقل من 3 مليون','3 – 5 مليون','5 – 8 مليون','8 – 12 مليون','12 – 20 مليون','أكتر من 20 مليون'], skip:1},
+    {key:'pay',    label:'طريقة الدفع',       q:'هتشتري كاش ولا تقسيط؟', type:'chips', options:['كاش','تقسيط'], skip:1},
+    {key:'downpay',label:'المقدم المتاح',     q:'المقدم المتاح معاك في حدود كام؟', type:'chips', options:['10%','15%','20%','25%','30%','أكتر من 30%'], skip:1, cond:function(a){return a.pay==='تقسيط';}},
+    {key:'period', label:'مدة التقسيط',       q:'أطول مدة تقسيط مناسبة ليك؟', type:'chips', options:['5 سنوات','7 سنوات','8 سنوات','10 سنوات','12 سنة','أطول مدة ممكنة'], skip:1, cond:function(a){return a.pay==='تقسيط';}},
+    {key:'delivery',label:'الاستلام المطلوب', q:'الاستلام المطلوب؟', type:'chips', options:['فوري','خلال سنة','خلال سنتين','أكتر من سنتين'], skip:1},
+    {key:'purpose',label:'الغرض من الشراء',   q:'الشراء بغرض السكن ولا الاستثمار؟', type:'chips', options:['سكن','استثمار'], skip:1},
+    {key:'timing', label:'توقيت الشراء',      q:'إمتى ناوي تشتري؟', type:'chips', options:['جاهز أشتري دلوقتي','خلال شهر','خلال ٣ شهور','بستكشف بس'], skip:1},
+    {key:'resale', label:'عنده وحدة للبيع / ريسيل', q:'عندك وحدة عايز تبيعها أو تعرضها ريسيل معانا؟', type:'chips', options:['نعم','لا'], skip:1},
+    {key:'resaleDetails', label:'تفاصيل وحدة الريسيل', q:'تمام — اكتب تفاصيل الوحدة اللي عايز تبيعها (المشروع أو المنطقة، نوع الوحدة، المساحة).', type:'text', ph:'مثال: شقة 150م في الشروق', skip:1, cond:function(a){return a.resale==='نعم';}},
+    {key:'notes',  label:'ملاحظات',           q:'آخر سؤال: في مشروع معين في بالك أو أي ملاحظات تانية تحب توصلها لفريق المبيعات؟', type:'text', ph:'اكتب ملاحظاتك (اختياري)', skip:1}
+  ];
+
+  var answers={}, idx=0, started=false, suggested=false;
+
+  function scrollDown(){ msgs.scrollTop=msgs.scrollHeight; }
+  function addMsg(text, cls){
+    var d=document.createElement('div');
+    d.className='qb-msg '+(cls||'bot');
+    d.textContent=text;
+    msgs.appendChild(d); scrollDown();
+    return d;
+  }
+  function clearChips(){ chipsBox.innerHTML=''; }
+
+  function currentStep(){
+    while(idx<STEPS.length && STEPS[idx].cond && !STEPS[idx].cond(answers)) idx++;
+    return idx<STEPS.length?STEPS[idx]:null;
+  }
+
+  function ask(){
+    var st=currentStep();
+    clearChips();
+    if(!st){ finish(); return; }
+    addMsg(st.q,'bot');
+    input.placeholder=st.ph||'اكتب ردك هنا…';
+    if(st.type==='chips'){
+      st.options.forEach(function(op){
+        var b=document.createElement('button');
+        b.type='button'; b.className='qb-chip'; b.textContent=op;
+        b.addEventListener('click',function(){ answer(op); });
+        chipsBox.appendChild(b);
+      });
+    }
+    if(st.skip){
+      var s=document.createElement('button');
+      s.type='button'; s.className='qb-chip skip'; s.textContent='تخطي';
+      s.addEventListener('click',function(){ answer(''); });
+      chipsBox.appendChild(s);
+    }
+    scrollDown();
+  }
+
+  function typeKeys(t){
+    var map={'شقق':['شقق','شقة','استوديو'],'فيلات':['فيلا'],'دوبلكس':['دوبلكس'],'بنتهاوس':['بنتهاوس','بنت هاوس'],'شاليهات':['شاليه'],'محلات':['محل','تجار'],'مكاتب':['مكتب','مكاتب','إدار'],'عيادات':['عياد','طبية','طبي']};
+    return map[t]||[t];
+  }
+
+  function maybeSuggest(){
+    if(suggested) return;
+    if(!answers.area||!answers.utype) return;
+    if(typeof projects==='undefined'||typeof AREAS==='undefined') return;
+    var aid=null;
+    for(var i=0;i<AREAS.length;i++){ if(AREAS[i].name===answers.area){ aid=AREAS[i].id; break; } }
+    if(!aid) return;
+    var keys=typeKeys(answers.utype), found=[];
+    for(var j=0;j<projects.length && found.length<3;j++){
+      var p=projects[j];
+      if(p.a!==aid||!p.t||!p.t.length) continue;
+      var ok=false;
+      for(var k=0;k<p.t.length && !ok;k++){
+        var lbl=String(p.t[k][0]||'');
+        if(answers.utype==='شقق' && lbl.indexOf('شاليه')>-1) continue;
+        for(var m=0;m<keys.length;m++){ if(lbl.indexOf(keys[m])>-1){ ok=true; break; } }
+      }
+      if(ok) found.push(p);
+    }
+    if(found.length){
+      suggested=true;
+      var lines=found.map(function(p){ return '• '+p.name+(p.dev?' — '+p.dev:''); });
+      addMsg('من المشاريع المتاحة عندنا في '+answers.area+' بنوع «'+answers.utype+'»:\n'+lines.join('\n')+'\nهتلاقي تفاصيلها في قسم المنطقة على الموقع، وكمل معايا آخر أسئلة عشان طلبك يوصل كامل لفريق المبيعات.','suggest');
+    }
+  }
+
+  function answer(val){
+    var st=currentStep();
+    if(!st) return;
+    if(val){ addMsg(val,'user'); answers[st.key]=val; }
+    else { addMsg('تخطي','user'); }
+    idx++;
+    if(st.key==='utype'||st.key==='area') maybeSuggest();
+    ask();
+  }
+
+  function buildSummary(){
+    var lines=[];
+    STEPS.forEach(function(st){
+      if(answers[st.key]) lines.push('• '+st.label+': '+answers[st.key]);
+    });
+    return lines;
+  }
+
+  function finish(){
+    clearChips();
+    var lines=buildSummary();
+    addMsg('شكرًا ليك 🙏 ده ملخص طلبك:\n'+(lines.length?lines.join('\n'):'(لسه مفيش بيانات — تقدر تبدأ من جديد)'),'bot');
+    var msg='طلب تأهيل عميل جديد من موقع Prime Consultation\n———————————\n'+lines.join('\n');
+    var d=addMsg('دوس الزرار اللي تحت وهيتبعت الملخص كامل على واتساب لفريق Prime Consultation، وهيتواصلوا معاك في أقرب وقت.','bot');
+    var a=document.createElement('a');
+    a.className='qb-cta';
+    a.href='https://wa.me/201060040919?text='+encodeURIComponent(msg);
+    a.target='_blank'; a.rel='noopener';
+    a.textContent='إرسال على واتساب';
+    d.appendChild(a);
+    input.placeholder='تقدر تكتب أي إضافة هنا قبل ما تبعت…';
+    scrollDown();
+  }
+
+  function start(){
+    answers={}; idx=0; suggested=false; started=true;
+    msgs.innerHTML='';
+    ask();
+  }
+
+  floatBtn.addEventListener('click',function(){
+    panel.classList.toggle('open');
+    if(panel.classList.contains('open') && !started) start();
+    if(panel.classList.contains('open')) input.focus();
+  });
+  document.getElementById('qbClose').addEventListener('click',function(){ panel.classList.remove('open'); });
+  document.getElementById('qbRestart').addEventListener('click',function(){ start(); input.focus(); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=input.value.trim();
+    if(!currentStep()) return;
+    input.value='';
+    answer(v);
+  });
+})();
+</script>
+
 </body>
 </html>
