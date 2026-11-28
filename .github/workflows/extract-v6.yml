@@ -1,0 +1,24 @@
+name: Extract v6 site zip
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and commit files
+        run: |
+          unzip -o prime-consultation-site-v6.zip
+          if [ ! -f index.html ]; then
+            top=$(find . -maxdepth 3 -name index.html -not -path './.git/*' | head -n 1 | xargs dirname)
+            if [ -n "$top" ] && [ "$top" != "." ]; then cp -a "$top"/. .; rm -rf "$top"; fi
+          fi
+          rm -f prime-consultation-site-v6.zip
+          rm -f .github/workflows/extract-v6.yml
+          git config user.name "primeconsultation"
+          git config user.email "amrabadallaaa@gmail.com"
+          git add -A
+          git commit -m "Upload v6 site files (127 projects, services, calculators)" || echo "nothing to commit"
+          git push
