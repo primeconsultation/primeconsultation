@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Prime Consultation | بوابتك لبيتك الجديد — وحدات للبيع في العبور والقاهرة الجديدة والعاصمة الإدارية</title>
-<meta name="description" content="Prime Consultation — بوابتك لبيتك الجديد. تصفح الوحدات المتاحة للبيع والاستثمار في العبور، الشروق، التجمع الخامس، القاهرة الجديدة، العاصمة الإدارية، العين السخنة والساحل الشمالي.">
+<meta name="description" content="Prime Consultation — بوابتك لبيتك الجديد. تصفح الوحدات والمشاريع المتاحة للبيع والاستثمار في العبور، الشروق، بدر، طريق السويس ونيو هليوبوليس، القاهرة الجديدة، العاصمة الإدارية، العين السخنة والساحل الشمالي والبحر الأحمر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -59,10 +59,20 @@ button,select,input:not([type="checkbox"]){min-height:44px}
 .hero h1 em{font-style:normal;color:#e9d5a3}
 .hero p{font-size:clamp(16px,2.2vw,19px);color:#dbe7e0;max-width:560px;margin:0 0 22px}
 .hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:560px}
 .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px}
 .stat b{font-family:"Cairo";font-size:22px;display:block;line-height:1.1}
 .stat span{font-size:13px;color:#cfe0d6}
+button.stat{cursor:pointer;text-align:right;color:#fff;width:100%;font-family:inherit;transition:.18s}
+button.stat:hover{border-color:#e9d5a3;background:rgba(255,255,255,.18)}
+button.stat.active{border-color:#e9d5a3;background:rgba(185,151,91,.35);box-shadow:0 0 0 2px rgba(233,213,163,.35)}
+button.stat .stat-go{display:block;font-size:12px;font-weight:800;color:#e9d5a3;margin-top:6px}
+@keyframes tileflash{0%{box-shadow:0 0 0 0 rgba(185,151,91,.55)}100%{box-shadow:0 0 0 14px rgba(185,151,91,0)}}
+.area-tile.flash{animation:tileflash .9s ease 2}
+.filter-banner{background:var(--surface2);border:1.5px dashed var(--gold);border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14.5px}
+.filter-banner .btn{flex-shrink:0}
+.type-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.type-row>span{font-weight:800;font-size:14px;color:var(--muted)}
 @media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr}}
 
 /* Search bar */
@@ -125,8 +135,8 @@ section{padding:44px 0 8px}
 @media (prefers-color-scheme: dark){.urow .up{color:#e9d5a3}}
 .pcard .pnote{color:var(--muted);font-size:14.5px;margin:0}
 .pmeta{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14.5px;font-weight:700;margin-top:auto;padding-top:10px}
-.pcard .wa-action{margin-top:12px}
-.pcard .wa-action .btn{width:100%}
+.pcard .wa-action{margin-top:12px;display:flex;gap:8px}
+.pcard .wa-action .btn-wa{flex:1}
 .wa-icon{width:20px;height:20px;flex-shrink:0}
 .pcard{cursor:pointer}
 .pcard:hover{border-color:var(--gold)}
@@ -160,6 +170,38 @@ section{padding:44px 0 8px}
 .area-card p{margin:2px 0 0;color:#d7e4db;font-size:14px}
 .area-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .area-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px}
+
+/* Units ticker (moving strip) */
+.ticker{background:var(--navy);color:#fff;display:flex;align-items:stretch;border-bottom:3px solid var(--gold);overflow:hidden}
+.ticker-label{flex-shrink:0;background:var(--gold);color:#14201c;font-family:"Cairo";font-weight:900;font-size:14.5px;padding:10px 16px;display:flex;align-items:center;gap:6px;z-index:2}
+.ticker-view{overflow:hidden;flex:1;direction:ltr;display:flex;align-items:center}
+.ticker-track{display:flex;width:max-content;animation:tickmove 70s linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.tk-group{display:flex}
+.tk{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;white-space:nowrap;font-size:14.5px;font-weight:700;border-inline-end:1px solid rgba(255,255,255,.16)}
+.tk b{color:#e9d5a3;font-family:"Cairo"}
+@keyframes tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}.tk-group{flex-wrap:wrap}}
+
+/* Area tiles — tap to open that area's projects */
+.areas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.areas-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.areas-grid{grid-template-columns:1fr}}
+.area-tile{border:2px solid var(--line);background:var(--surface);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:right;padding:0;display:flex;flex-direction:column;color:var(--ink);transition:border-color .18s, box-shadow .18s;width:100%}
+.area-tile:hover{border-color:var(--gold)}
+.area-tile.active{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent)}
+.area-tile .a-head{height:104px;position:relative;background:var(--navy2);display:grid;place-items:center;overflow:hidden}
+.area-tile .a-head img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area-tile .a-head .a-emoji{font-size:44px;position:relative;z-index:1}
+.area-tile .a-head.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(8,20,16,.45), transparent 60%)}
+.area-tile .a-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.area-tile h3{margin:0;font-size:19px;line-height:1.35}
+.area-tile p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.area-tile .a-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.a-count{font-size:12.5px;font-weight:800;background:var(--surface2);border-radius:999px;padding:4px 11px}
+.a-go{font-weight:900;font-size:14px;color:var(--gold-dark)}
+@media (prefers-color-scheme: dark){.a-go{color:var(--gold)}}
+.area-tile.active .a-go::after{content:" ✓"}
 
 /* About / services */
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
@@ -219,6 +261,46 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
 .modal-body h3{margin:0 0 4px;font-size:22px}
 .close-x{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
 .hidden{display:none!important}
+
+/* Services quick strip + blocks */
+.svc-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.svc-strip-title{font-family:"Cairo";font-weight:900;font-size:14.5px}
+.svc-strip a{text-decoration:none;font-weight:800;font-size:13.5px;background:var(--surface2);border-radius:999px;padding:8px 13px;min-height:38px;display:inline-flex;align-items:center}
+.svc-strip a:hover{background:var(--gold);color:#fff}
+.svc-block{margin-top:16px}
+.svc-block h3{font-size:21px}
+.steps-list{margin:8px 0 0;padding-inline-start:22px;color:var(--muted)}
+.steps-list li{margin-bottom:8px}
+.steps-list b{color:var(--ink)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:720px){.res-grid{grid-template-columns:1fr 1fr}}
+.res-card{background:var(--surface2);border-radius:14px;padding:14px}
+.res-card span{font-size:13px;color:var(--muted);display:block}
+.res-card b{font-family:"Cairo";font-size:20px;line-height:1.3}
+.res-hint{background:var(--surface2);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14.5px}
+
+/* Compare tool */
+.cmp-float{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:900;font-size:14.5px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25);display:inline-flex;align-items:center;gap:8px;min-height:52px}
+.cmp-float .n{background:var(--gold);color:#14201c;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.cmp-sels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:560px){.cmp-sels{grid-template-columns:1fr}}
+.cmp-sels label{font-size:13px;font-weight:800;color:var(--muted)}
+.cmp-sels select{width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:14.5px;min-height:44px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+.cmp-table th{background:var(--surface2);font-family:"Cairo";width:110px}
+.cmp-table td{width:calc(50% - 55px)}
+.cmp-table .urow{border:0;border-bottom:1px dashed var(--line)}
+.cmp-table .urow:last-child{border-bottom:0}
+button[data-compare].on{background:var(--gold);color:#fff;border-color:var(--gold)}
+@media(max-width:560px){
+  .cmp-table{font-size:12.5px}
+  .cmp-table th{width:62px;padding:7px 8px}
+  .cmp-table td{padding:7px 8px}
+  #finForm{grid-template-columns:1fr!important}
+  #roiForm{grid-template-columns:1fr!important}
+  .cmp-float{padding:11px 14px;font-size:13.5px;bottom:84px}
+}
 </style>
 </head>
 <body>
@@ -230,9 +312,9 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
       <span><b dir="ltr" style="text-align:right;letter-spacing:.2px">Prime Consultation</b><span>بوابتك لبيتك الجديد</span></span>
     </a>
     <nav class="nav">
+      <a href="#areas">المناطق والمشاريع</a>
       <a href="#units">الوحدات</a>
-      <a href="#projects">مشاريع العبور</a>
-      <a href="#areas">المناطق</a>
+      <a href="#invest">حاسبة الاستثمار</a>
       <a href="#about">خدماتنا</a>
       <a class="btn btn-gold btn-sm" href="#add" style="direction:rtl">اعرض وحدتك</a>
     </nav>
@@ -250,13 +332,17 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
       <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#areas">استكشف المناطق</a>
       <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)" href="#add">عندك وحدة للبيع؟</a>
     </div>
-    <div class="hero-stats">
-      <div class="stat"><b>8 مناطق</b><span>تغطية من العبور لحد البحر الأحمر</span></div>
-      <div class="stat"><b>8 أنواع وحدات</b><span>شقق وفيلات ودوبلكس ومحلات ومكاتب وأراضي</span></div>
-      <div class="stat"><b>استلام فوري</b><span>وحدات جاهزة للسكن والاستلام على طول</span></div>
-      <div class="stat"><b>أنظمة سداد</b><span>خيارات كاش وتقسيط متنوعة حسب كل مشروع</span></div>
+    <div class="hero-stats" role="group" aria-label="فلاتر سريعة — دوس على أي واحدة لعرض المتاح">
+      <button type="button" class="stat" data-hero-filter="areas"><b>9 مناطق</b><span>تغطية من بدر والشروق لحد البحر الأحمر</span><span class="stat-go">دوس هنا لعرض كل المناطق ←</span></button>
+      <button type="button" class="stat" data-hero-filter="types"><b>8 أنواع من الوحدات</b><span>شقق وفيلات ودوبلكس وبنتهاوس وشاليهات ومحلات ومكاتب وعيادات</span><span class="stat-go">دوس هنا واختار نوع الوحدة ←</span></button>
     </div>
+    <p style="color:#cfe0d6;font-size:13.5px;margin:14px 0 0">💡 دوس على «9 مناطق» وهيظهر لك المناطق تحت على طول هنا في نفس الصفحة — اختار أي منطقة وهتفتح مشاريعها بس. ودوس على «8 أنواع من الوحدات» واختار النوع اللي بتدور عليه وهيجيب لك مشاريع النوع ده من كل المناطق.</p>
   </div>
+</div>
+
+<div class="ticker" aria-label="الوحدات والمشاريع المتاحة الآن — شريط متحرك">
+  <div class="ticker-label">🏠 المتاح الآن</div>
+  <div class="ticker-view"><div class="ticker-track" id="tickerTrack"></div></div>
 </div>
 
 <div class="searchbar">
@@ -270,6 +356,14 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
     </div>
     <div style="display:flex;align-items:end"><button class="btn btn-navy" id="searchBtn" style="width:100%">بحث</button></div>
   </div>
+  <nav class="svc-strip" aria-label="خدماتنا — وصول سريع">
+    <span class="svc-strip-title">خدماتنا:</span>
+    <a href="#svc-buy">🔑 إزاي تشتري وحدة؟</a>
+    <a href="#svc-finish">🎨 ديزاين وتشطيب + حاسبة التشطيب</a>
+    <a href="#svc-resale">📈 إعادة بيع وحدتك</a>
+    <a href="#svc-invest">💼 الاستثمار والمقارنة</a>
+    <a href="#svc-follow">🤝 متابعة لحد الاستلام</a>
+  </nav>
 </div>
 
 <main class="wrap">
@@ -292,61 +386,205 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
     <div class="grid" id="unitsGrid"></div>
   </section>
 
-  <!-- PROJECTS SURVEY -->
-  <section id="projects">
+  <!-- AREAS — grouped under the single «8 مناطق» tab above; opens when it is tapped -->
+  <section id="areas" class="hidden">
     <div class="sec-head">
       <div>
-        <h2>مشاريع العبور — برايمري (من المطور مباشرة)</h2>
-        <p>نظرة سريعة على كمبوندات ومولات العبور والعبور الجديدة: أنواع الوحدات المتاحة ومساحاتها وأسعار البداية وخطط السداد ومواعيد الاستلام. دوس على أي مشروع لعرضه بالتفصيل: شكله وتصميمه وموقعه على الخريطة.</p>
-      </div>
-      <div class="chips" id="projChips">
-        <button class="chip active" data-pf="all">الكل</button>
-        <button class="chip" data-pf="res">كمبوندات سكنية</button>
-        <button class="chip" data-pf="mall">مولات تجارية</button>
+        <h2>اختر المنطقة — ودوس عليها تفتح مشاريعها</h2>
+        <p>كل منطقة لوحدها: دوس على أي منطقة وهيتفتح قدامك مشاريعها بس، من غير ما مشاريع المناطق التانية تظهر برة.</p>
       </div>
     </div>
-    <div class="proj-note">💡 الأسعار اللي تحت دي <b>أسعار بداية</b> لكل نوع وحدة، والمساحات معروضة من الأصغر للأكبر — ولأي استفسار أو تفاصيل أكتر دوس زر <b>«استفسر على واتساب»</b> تحت أي مشروع وهتكلمنا على طول.</div>
+    <div class="areas-grid" id="areasGrid">
+      <button type="button" class="area-tile" data-area-tile="obour" aria-label="فتح مشاريع مدينة العبور">
+        <span class="a-head has-img"><img src="img1.jpg" alt="كمبوند سكني في مدينة العبور"></span>
+        <span class="a-body"><h3>🏡 مدينة العبور</h3><p>العبور والعبور الجديدة — كمبوندات سكنية ومولات تجارية وطبية من المطور مباشرة.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-obour"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="shorouk" aria-label="فتح مشاريع مدينة الشروق">
+        <span class="a-head"><span class="a-emoji">🌳</span></span>
+        <span class="a-body"><h3>مدينة الشروق</h3><p>سكن عائلي هادئ شرق القاهرة — كمبوندات وشقق وفيلات.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-shorouk"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="suez" aria-label="فتح مشاريع طريق السويس ونيو هليوبوليس">
+        <span class="a-head"><span class="a-emoji">🛣️</span></span>
+        <span class="a-body"><h3>طريق السويس ونيو هليوبوليس</h3><p>كمبوندات نيو هليوبوليس على طريق السويس — سوديك إيست وطلالة ونيو كايرو، ومشاريع تاج سيتي وسراي على الطريق.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-suez"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="badr" aria-label="فتح مشاريع مدينة بدر">
+        <span class="a-head"><span class="a-emoji">🌆</span></span>
+        <span class="a-body"><h3>مدينة بدر</h3><p>كمبوندات ومولات مدينة بدر — الحي المتميز ووسط المدينة، بأسعار بداية أقل وفرص استثمار صاعدة.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-badr"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="newcairo" aria-label="فتح مشاريع القاهرة الجديدة">
+        <span class="a-head has-img"><img src="img2.jpg" alt="مباني سكنية فاخرة في القاهرة الجديدة"></span>
+        <span class="a-body"><h3>🏙️ القاهرة الجديدة</h3><p>التجمع الخامس والقاهرة الجديدة — كمبوندات وشقق وفيلات، قلب الاستثمار العقاري.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-newcairo"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="redsea" aria-label="فتح مشاريع البحر الأحمر">
+        <span class="a-head"><span class="a-emoji">🐠</span></span>
+        <span class="a-body"><h3>البحر الأحمر</h3><p>منتجعات البحر الأحمر — شاليهات ووحدات مصيفية واستثمارية على البحر.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-redsea"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="capital" aria-label="فتح مشاريع العاصمة الإدارية">
+        <span class="a-head has-img"><img src="img3.jpg" alt="مجمع سكني حديث في العاصمة الإدارية الجديدة"></span>
+        <span class="a-body"><h3>🏛️ العاصمة الإدارية</h3><p>مشروعات سكنية وتجارية في أسرع مدينة نموًا في مصر.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-capital"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="sokhna" aria-label="فتح مشاريع العين السخنة">
+        <span class="a-head"><span class="a-emoji">🏖️</span></span>
+        <span class="a-body"><h3>العين السخنة</h3><p>شاليهات ومنتجعات على البحر الأحمر — أقرب مصيف للقاهرة.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-sokhna"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+      <button type="button" class="area-tile" data-area-tile="northcoast" aria-label="فتح مشاريع الساحل الشمالي">
+        <span class="a-head"><span class="a-emoji">🌊</span></span>
+        <span class="a-body"><h3>الساحل الشمالي</h3><p>قرى وشاليهات وفيلات مصيفية على البحر المتوسط.</p>
+        <span class="a-foot"><span class="a-count" id="cnt-northcoast"></span><span class="a-go">عرض المشاريع ←</span></span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PROJECTS — hidden until an area is chosen above -->
+  <section id="projects" class="hidden">
+    <div class="sec-head">
+      <div>
+        <h2 id="projTitle">مشاريع المنطقة</h2>
+        <p id="projDesc">أنواع الوحدات المتاحة ومساحاتها وأسعار البداية وخطط السداد ومواعيد الاستلام. دوس على أي مشروع لعرضه بالتفصيل: شكله وتصميمه وموقعه على الخريطة.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="chips" id="projChips">
+          <button class="chip active" data-pf="all">الكل</button>
+          <button class="chip" data-pf="res">كمبوندات سكنية</button>
+          <button class="chip" data-pf="mall">مولات تجارية</button>
+        </div>
+        <button type="button" class="chip" id="projClose" style="border-color:var(--gold);color:var(--gold-dark)">✕ إغلاق المنطقة</button>
+      </div>
+    </div>
+    <div class="filter-banner hidden" id="filterBanner"><span id="filterBannerText"></span><button type="button" class="btn btn-outline btn-sm" id="filterClear">✕ إلغاء الفلتر — عرض الكل</button></div>
+    <div class="type-row hidden" id="typeRow"><span>نوع الوحدة:</span>
+      <button type="button" class="chip active" data-type="">الكل</button>
+      <button type="button" class="chip" data-type="شقق">شقق</button>
+      <button type="button" class="chip" data-type="فيلات">فيلات وتاون وتوين هاوس</button>
+      <button type="button" class="chip" data-type="دوبلكس">دوبلكس</button>
+      <button type="button" class="chip" data-type="بنتهاوس">بنتهاوس</button>
+      <button type="button" class="chip" data-type="شاليهات">شاليهات</button>
+      <button type="button" class="chip" data-type="محلات">محلات</button>
+      <button type="button" class="chip" data-type="مكاتب">مكاتب</button>
+      <button type="button" class="chip" data-type="عيادات">عيادات وطبي</button>
+    </div>
+    <div class="proj-note">💡 الأسعار اللي تحت دي <b>أسعار بداية</b> لكل نوع وحدة، والمساحات معروضة من الأصغر للأكبر — وبعض الأسعار بتختلف حسب المرحلة ونوع الوحدة، فالتأكيد النهائي على السعر بيكون عند الاستفسار. ولأي استفسار أو تفاصيل أكتر دوس زر <b>«استفسر على واتساب»</b> تحت أي مشروع وهتكلمنا على طول.</div>
     <p id="projCount" style="color:var(--muted);margin:0 0 14px"></p>
     <div class="proj-grid" id="projGrid"></div>
   </section>
 
-  <!-- AREAS -->
-  <section id="areas">
-    <div class="sec-head">
-      <div>
-        <h2>المناطق المتاحة</h2>
-        <p>التغطية الأساسية على شرق القاهرة والمدن الجديدة، بالإضافة لوحدات مصيفية واستثمارية على البحر.</p>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><div><h2>خدماتنا — خمس خدمات واضحة، من أول خطوة لحد الاستلام</h2><p>كل خدمة مشروحة ببساطة تحت: إزاي تشتري، ديزاين وتشطيب وحدتك، إعادة بيع وحدتك، الاستثمار والمقارنة بين المشاريع، والمتابعة لحد الاستلام.</p></div></div>
+
+    <div class="panel svc-block" id="svc-buy">
+      <h3>١ 🔑 إزاي تشتري وحدة؟ — خطوات الشراء</h3>
+      <ol class="steps-list">
+        <li><b>اختار وقارن:</b> تصفح المشاريع حسب المنطقة ونوع الوحدة، وقارن بين أسعار البداية وخطط السداد ومواعيد الاستلام المكتوبة في كرت كل مشروع.</li>
+        <li><b>استفسر واعاين:</b> كلمنا واتساب من زر أي مشروع، وهنرتب لك المعاينة ونجاوب على كل التفاصيل اللي مش مكتوبة (التشطيب، الفيو، الدور).</li>
+        <li><b>الحجز والمقدم:</b> المقدم نسبة من سعر الوحدة بتتحدد حسب خطة كل مشروع (مكتوبة في كرته هنا)، وبيتدفع عند الحجز والتعاقد. بعض المشاريع ليها دفعة تانية بعد شهور أو دفعة عند الاستلام — وكل ده بيبقى مكتوب في خطة السداد قبل ما تدفع أي حاجة.</li>
+        <li><b>التعاقد والأقساط:</b> بتتعاقد مع المطور مباشرة، وباقي السعر بيتقسم أقساط على المدة المكتوبة في خطة المشروع (شهرية أو ربع سنوية حسب المشروع).</li>
+        <li><b>الاستلام:</b> في الموعد المنشور لكل مشروع في كرته على الموقع — وبعض المشاريع وحداتها جاهزة باستلام فوري.</li>
+      </ol>
+      <h4 style="font-family:Cairo;margin:14px 0 6px">حالة التشطيب يعني إيه؟ بنشرحها لك قبل ما تشتري:</h4>
+      <ul class="steps-list" style="list-style:none;padding:0">
+        <li><b>تشطيب كامل:</b> الوحدة جاهزة للسكن على طول — أرضيات ودهانات وسباكة وكهرباء وحمامات ومطبخ.</li>
+        <li><b>نصف تشطيب:</b> التأسيسات الأساسية موجودة (محارة وسباكة وكهرباء) والتشطيبات النهائية بتكملها انت على ذوقك.</li>
+        <li><b>على الطوب الأحمر:</b> الوحدة هيكل بس من غير محارة — أرخص في الشراء وبتشطبها بالكامل بعدين.</li>
+        <li><b>Core &amp; Shell:</b> هيكل وخدمات أساسية بس — منتشر في المكاتب والمحلات والعيادات عشان كل نشاط يشطب على احتياجه.</li>
+      </ul>
+    </div>
+
+    <div class="panel svc-block" id="svc-finish">
+      <h3>٢ 🎨 ديزاين وتشطيب الوحدة</h3>
+      <p style="color:var(--muted)">اشتريت وحدتك على الطوب أو نصف تشطيب؟ إحنا بنكمل معاك: بنعمل لك <b style="color:var(--ink)">ديزاين الوحدة ونقسمها من جوة</b> حسب استخدامك وعدد أفراد أسرتك، و<b style="color:var(--ink)">بنشطبها لك</b> عن طريق شركة تشطيبات بنجيبها لك ونتابع شغلها، و<b style="color:var(--ink)">بنحسب لك تكلفة التشطيب قبل ما تبدأ</b> عشان تبقى عارف هتصرف كام، و<b style="color:var(--ink)">ممكن نقصط لك التشطيب</b> على دفعات بدل ما تدفعه مرة واحدة.</p>
+      <h4 style="font-family:Cairo;margin:14px 0 8px">🧮 حاسبة التشطيب والتقسيط</h4>
+      <form id="finForm" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px" onsubmit="return false">
+        <label style="font-size:13.5px;font-weight:700">مساحة الوحدة (م²) *
+          <input id="finSize" type="number" min="0" placeholder="مثال: 150" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">سعر متر التشطيب المتوقع (ج.م/م²) — انت اللي تقدّره حسب الخامات
+          <input id="finRate" type="number" min="0" placeholder="مثال: 8000" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">مقدم التشطيب % (اختياري)
+          <input id="finDown" type="number" min="0" max="100" placeholder="مثال: 25" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">مدة تقسيط الباقي (شهور) (اختياري)
+          <input id="finMonths" type="number" min="0" placeholder="مثال: 12" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+      </form>
+      <div id="finResults" style="margin-top:14px"></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:12px 0 0">⚠️ الحاسبة بتجمع لك التكلفة من الأرقام اللي انت دخلتها (المساحة × سعر المتر اللي قدّرته) — الموقع لا ينشر سعر متر تشطيب ثابت، لأن التكلفة الحقيقية بتختلف حسب الخامات ومستوى التشطيب والشركة المنفذة. الرقم النهائي بيبقى بعرض سعر مكتوب من شركة التشطيبات قبل ما تبدأ.</p>
+    </div>
+
+    <div class="panel svc-block" id="svc-resale">
+      <h3>٣ 📈 إعادة البيع — بيع وحدتك عندنا</h3>
+      <p style="color:var(--muted)">عندك وحدة عايز تبيعها؟ ارفع بياناتها عندنا وإحنا نعرضها للبيع على الموقع قدام العملاء ونتابع معاك لحد ما تتباع: تسعير واقعي حسب السوق، ونشر بصورها وبياناتها، ورد على استفسارات المهتمين.</p>
+      <a class="btn btn-gold" href="#add">اعرض وحدتك للبيع ←</a>
+    </div>
+
+    <div class="panel svc-block" id="svc-invest">
+      <h3>٤ 💼 الاستثمار العقاري — قارن واحسب قبل ما تقرر</h3>
+      <p style="color:var(--muted)">قبل ما تحط فلوسك في أي مشروع، عندك أداتين على الموقع: <b style="color:var(--ink)">أداة مقارنة المشاريع</b> — اختار أي مشروعين وقارن بينهم جنب بعض (الأسعار وخطط السداد والاستلام والوحدات)، و<b style="color:var(--ink)">حاسبة الاستثمار</b> اللي بتحسب لك العائد قبل ما تقرر.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+        <button type="button" class="btn btn-navy" id="svcCompareBtn">⚖️ افتح أداة مقارنة المشاريع</button>
+        <a class="btn btn-outline" href="#invest">🧮 جرّب حاسبة الاستثمار (ROI)</a>
       </div>
+      <div class="svc">
+        <div>
+          <h4>ROI — العائد على الاستثمار</h4>
+          <p>بيقيس الوحدة بتكسبك كام في السنة مقارنة بسعرها الكلي. المعادلة: <b>الإيجار السنوي ÷ سعر الوحدة × 100</b>. مثال توضيحي بأرقام افتراضية: وحدة بـ 5,000,000 ج.م إيجارها 25,000 ج.م في الشهر (300,000 في السنة) يبقى الـ ROI = ‏6% في السنة — ده العائد الإيجاري بس، من غير حساب زيادة سعر الوحدة نفسها مع الوقت.</p>
+        </div>
+        <div>
+          <h4>ROE — العائد على رأس المال المدفوع</h4>
+          <p>بيقيس العائد مقارنة بالفلوس اللي دفعتها من جيبك فعلًا (المقدم)، لأن باقي السعر بيتسدد أقساط. المعادلة: <b>الإيجار السنوي ÷ المقدم المدفوع × 100</b>. بنفس المثال الافتراضي: لو المقدم 10% (500,000 ج.م) يبقى الـ ROE = ‏60% على فلوسك المدفوعة. عشان كده الـ ROE هو الرقم الأهم للي بيشتري بالتقسيط، والـ ROI هو الرقم الأهم للي بيشتري كاش.</p>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:13.5px;margin:12px 0 0">الأمثلة اللي فوق للتوضيح بس بأرقام افتراضية — أرقام وحدتك الحقيقية احسبها في حاسبة الاستثمار.</p>
     </div>
-    <div class="grid">
-      <a class="area-card" href="#units" data-area-link="القاهرة الجديدة"><img src="img1.jpg" alt="مباني سكنية فاخرة في القاهرة الجديدة"><div><h3>القاهرة الجديدة والتجمع الخامس</h3><p>كمبوندات وشقق وفيلات — قلب الاستثمار العقاري</p></div></a>
-      <a class="area-card" href="#units" data-area-link="العاصمة الإدارية"><img src="img2.jpg" alt="مجمع سكني حديث في العاصمة الإدارية الجديدة"><div><h3>العاصمة الإدارية الجديدة</h3><p>مشروعات سكنية وتجارية في أسرع مدينة نموًا</p></div></a>
-      <a class="area-card" href="#units" data-area-link="العبور"><img src="img3.jpg" alt="كمبوند سكني بحمامات سباحة ومساحات خضراء"><div><h3>العبور والشروق</h3><p>سكن عائلي هادئ بأسعار تنافسية وقرب من كل الخدمات</p></div></a>
-    </div>
-    <div class="area-chips">
-      <span>🏖️ العين السخنة</span><span>🌊 الساحل الشمالي</span><span>🐠 الغردقة والبحر الأحمر</span><span>🏙️ مدينة الشروق</span><span>🏡 مدينة العبور</span>
+
+    <div class="panel svc-block" id="svc-follow">
+      <h3>٥ 🤝 متابعة لحد الاستلام — وخدمة ما بعد الشراء</h3>
+      <p style="color:var(--muted)">علاقتنا بيك مش بتخلص عند التعاقد: بنتابع معاك خطوات الأقساط ومواعيد المشروع لحد ما تستلم وحدتك على المفتاح. وبعد ما تشتري وتستلم، بنجهز لك <b style="color:var(--ink)">ديزاين أوضة النوم (Bedroom Design) مجانًا</b> — تصميم كامل لأوضة نومك بالألوان والتوزيع والإضاءة — كجزء من خدمة ما بعد الشراء والمتابعة لحد الاستلام.</p>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201060040919?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85">💬 كلمنا واتساب عن أي خدمة</a>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="sec-head"><div><h2>خدماتنا</h2><p>شراء وبيع واستثمار — كل خطوة واضحة من أول اختيار الوحدة لحد الاستلام.</p></div></div>
-    <div class="two">
-      <div class="panel">
-        <h3>ليه تشتري أو تبيع من هنا؟</h3>
-        <p>كل وحدة معروضة ببياناتها الكاملة وسعرها الحقيقي، عشان تقارن بين الاختيارات وتختار الوحدة الصح لميزانيتك وهدفك — سكن ولا استثمار — بخطوات واضحة لحد الاستلام.</p>
-        <ul class="timeline">
-          <li><b>أسعار حقيقية</b><span>من غير مبالغة ولا تكاليف مخفية</span></li>
-          <li><b>بيانات كاملة</b><span>السعر والمساحة والحالة معروضة بوضوح لكل وحدة</span></li>
-          <li><b>تحديث مستمر</b><span>الوحدات المتاحة فعلًا هي بس اللي بتظهر على الموقع</span></li>
-        </ul>
+  <!-- INVESTMENT CALCULATOR -->
+  <section id="invest">
+    <div class="sec-head">
+      <div>
+        <h2>🧮 حاسبة الاستثمار (ROI)</h2>
+        <p>دخّل سعر الوحدة ومساحتها ومنطقتها، والإيجار المتوقع ونسبة الزيادة اللي متوقعها — والحاسبة تطلع لك العائد الإيجاري والـ ROI والـ ROE وسعر الوحدة المتوقع بعد سنتين.</p>
       </div>
-      <div class="svc">
-        <div><div class="ic">🔑</div><h4>شراء وحدة</h4><p>ترشيحات حسب ميزانيتك والمنطقة، ومعاينات منظمة لحد التعاقد.</p></div>
-        <div><div class="ic">📈</div><h4>بيع وحدتك</h4><p>تسعير واقعي وتسويق لوحدتك لعملاء جاهزين للشراء.</p></div>
-        <div><div class="ic">💼</div><h4>استثمار عقاري</h4><p>مقارنة بين المشروعات وأنظمة السداد والعائد المتوقع.</p></div>
-        <div><div class="ic">🤝</div><h4>متابعة لحد الاستلام</h4><p>خطوات واضحة من اختيار الوحدة لحد التعاقد والاستلام.</p></div>
-      </div>
+    </div>
+    <div class="panel">
+      <form id="roiForm" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" onsubmit="return false">
+        <label style="font-size:13.5px;font-weight:700">المنطقة
+          <select id="roiArea" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px"></select>
+        </label>
+        <label style="font-size:13.5px;font-weight:700">سعر الوحدة الحالي (ج.م) *
+          <input id="roiPrice" type="number" min="0" placeholder="مثال: 5000000" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">مساحة الوحدة (م²)
+          <input id="roiSize" type="number" min="0" placeholder="مثال: 150" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">الإيجار الشهري المتوقع (ج.م) — انت اللي تقدّره
+          <input id="roiRent" type="number" min="0" placeholder="مثال: 25000" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">نسبة المقدم % (لحساب الـ ROE)
+          <input id="roiDown" type="number" min="0" max="100" placeholder="مثال: 10" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">نسبة الزيادة السنوية المتوقعة % — انت اللي تقدّرها
+          <input id="roiGrowth" type="number" min="0" placeholder="مثال: 10" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+      </form>
+      <div id="roiAreaInfo" style="margin-top:14px;background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:14.5px"></div>
+      <div id="roiResults" style="margin-top:14px"></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">⚠️ كل النتائج <b>تقديرات استرشادية</b> مبنية على الأرقام اللي انت دخلتها بنفسك وعلى أسعار بداية المشاريع المنشورة هنا على الموقع — وهي <b>مش وعود بعائد أو بزيادة سعر</b>. الموقع لا ينشر أرقام إيجار أو نسب زيادة خاصة بيه؛ الإيجار ونسبة الزيادة تقديرك انت، وللتأكيد النهائي على أي وحدة كلمنا واتساب.</p>
     </div>
   </section>
 
@@ -364,7 +602,7 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
       <label>المنطقة *
         <select required name="area" id="areaSelect">
           <option value="">اختر المنطقة</option>
-          <option>العبور</option><option>الشروق</option><option>التجمع الخامس</option><option>القاهرة الجديدة</option><option>العاصمة الإدارية</option><option>العين السخنة</option><option>الساحل الشمالي</option><option>الغردقة / البحر الأحمر</option><option>أخرى</option>
+          <option>العبور</option><option>الشروق</option><option>بدر</option><option>نيو هليوبوليس</option><option>التجمع الخامس</option><option>القاهرة الجديدة</option><option>العاصمة الإدارية</option><option>العين السخنة</option><option>الساحل الشمالي</option><option>البحر الأحمر</option><option>أخرى</option>
         </select>
       </label>
       <label>النوع
@@ -397,14 +635,14 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
       <a class="btn btn-navy" href="#units">تصفح الوحدات</a>
       <a class="btn btn-gold" href="#add">اعرض وحدتك</a>
     </div>
-    <p style="text-align:center;color:var(--muted);margin-top:16px">📍 التغطية تشمل: العبور، الشروق، التجمع الخامس، القاهرة الجديدة، العاصمة الإدارية، العين السخنة، الساحل الشمالي، والغردقة والبحر الأحمر</p>
+    <p style="text-align:center;color:var(--muted);margin-top:16px">📍 التغطية تشمل: العبور، الشروق، بدر، طريق السويس ونيو هليوبوليس، التجمع الخامس، القاهرة الجديدة، العاصمة الإدارية، العين السخنة، الساحل الشمالي، والبحر الأحمر</p>
   </section>
 </main>
 
 <footer>
   <b dir="ltr">Prime Consultation</b> — بوابتك لبيتك الجديد<br>
   <span style="font-size:13.5px">وحدات للبيع والاستثمار في مصر</span><br>
-  العبور • الشروق • القاهرة الجديدة • العاصمة الإدارية • العين السخنة • الساحل الشمالي • الغردقة
+  العبور • الشروق • بدر • طريق السويس ونيو هليوبوليس • القاهرة الجديدة • العاصمة الإدارية • العين السخنة • الساحل الشمالي • البحر الأحمر
   <div style="margin-top:14px"><a href="https://wa.me/201060040919?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A3%D9%83%D8%AA%D8%B1" target="_blank" rel="noopener" style="color:#7be495;font-weight:800;text-decoration:none">💬 واتساب للاستفسار: <span dir="ltr">01060040919</span></a></div>
 </footer>
 
@@ -469,6 +707,31 @@ dialog::backdrop{background:rgba(8,20,16,.6)}
       <div class="pd-actions" style="margin-top:22px">
         <a class="btn btn-wa" id="pdWa" href="#" target="_blank" rel="noopener" style="flex:2">💬 استفسر على واتساب — تفاصيل أكتر</a>
         <button class="btn btn-navy" id="pdCloseBtn" style="flex:1">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<button type="button" class="cmp-float" id="cmpFloat" aria-label="فتح أداة مقارنة المشاريع">⚖️ قارن بين المشاريع <span class="n" id="cmpCount">0</span></button>
+
+<dialog id="cmpDialog">
+  <div style="position:relative" class="pd-scroll">
+    <button class="close-x" id="cmpClose" aria-label="إغلاق">✕</button>
+    <div class="pd-body">
+      <h3 style="margin:0 0 4px;font-size:23px">⚖️ مقارنة بين مشروعين</h3>
+      <p style="color:var(--muted);margin:0 0 14px">اختار أي مشروعين من كل المشاريع المنشورة على الموقع وقارن بينهم جنب بعض: الوحدات وأسعار البداية وخطة السداد وموعد الاستلام والموقع. تقدر كمان تدوس زر «⚖️ قارن» اللي في كرت أي مشروع وهو بيفتح لك المقارنة مختارًا المشروع ده.</p>
+      <div class="cmp-sels">
+        <label>المشروع الأول
+          <select id="cmpA"></select>
+        </label>
+        <label>المشروع التاني
+          <select id="cmpB"></select>
+        </label>
+      </div>
+      <div id="cmpOut"></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">البيانات المعروضة هي نفس بيانات كروت المشاريع المنشورة على الموقع (أسعار بداية وخطط سداد ومواعيد استلام) — وللتفاصيل الكاملة عن أي مشروع دوس على كرته في قسم المشاريع أو كلمنا واتساب.</p>
+      <div class="pd-actions" style="margin-top:16px">
+        <button class="btn btn-navy" id="cmpCloseBtn" style="flex:1">إغلاق</button>
       </div>
     </div>
   </div>
@@ -629,18 +892,297 @@ var projects = [
  {k:'mall',name:'Verto Mall',dev:'ASWAQ Developments',zone:'العبور',loc:'مباشرة على خط 10',t:[['تجاري وإداري وطبي','','']],ask:1,pay:'مقدم 10% — تقسيط حتى 6 سنوات',del:''},
  {k:'mall',name:'Eden Plaza Mall',dev:'RG Developments',zone:'العبور',loc:'الحي التاسع — شارع عباس العقاد',t:[['محلات','19 – 72 م²',''],['عيادات ومكاتب','43 – 125 م²','1,045,000']],pay:'مقدم 10% — تقسيط حتى 6 سنوات',del:''},
  {k:'mall',name:'Plus Mall (Plus New Obour)',dev:'RED IN Developments',zone:'العبور الجديدة',loc:'حي الفيلات — قرب جولدن سكوير',t:[['تجاري وإداري وطبي','37 – 145 م²','']],ask:1,pay:'',del:'2028'},
- {k:'mall',name:'مولات أخرى تُسوَّق في العبور',dev:'مطورون متعددون',zone:'العبور / العبور الجديدة',loc:'مواقع متفرقة',t:[['O-PAL — محلات','39 – 65 م²','3,700,000']],note:'ومولات أخرى: OBO Mall Downtown — First Mall — Selekt — Velvet — Naseej — Que Levard — GDA Mall — Zone Plaza — Serenity Walk — SIA Town. الأسعار والتفاصيل عند الاستفسار.'}
+ {k:'mall',name:'مولات أخرى تُسوَّق في العبور',dev:'مطورون متعددون',zone:'العبور / العبور الجديدة',loc:'مواقع متفرقة',t:[['O-PAL — محلات','39 – 65 م²','3,700,000']],note:'ومولات أخرى: OBO Mall Downtown — First Mall — Selekt — Velvet — Naseej — Que Levard — GDA Mall — Zone Plaza — Serenity Walk — SIA Town. الأسعار والتفاصيل عند الاستفسار.'},
+ // ---------- مدينة الشروق — سكني ----------
+ {a:'shorouk',k:'res',name:'Granda Shorouk',dev:'Egygab (EGYGAB)',zone:'مدينة الشروق',loc:'الحي الخامس — أمام مدينتي',t:[['شقق','','2,450,000'],['دوبلكس','','3,800,000'],['بنتهاوس','','4,500,000']],pay:'مقدم 10% — تقسيط حتى 6 سنوات',note:'الأسعار حسب المرحلة — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Granda Life',dev:'Egygab (EGYGAB)',zone:'مدينة الشروق',loc:'المدخل الثالث — طريق السويس',t:[['شقق 2 – 3 غرف','','7,500,000']],pay:'مقدم 10% — تقسيط حتى 7 سنوات',del:'مرحلة تسليم — وحدات جاهزة للمعاينة قبل التعاقد'},
+ {a:'shorouk',k:'res',name:'Palm Island',dev:'TG Developments (Tahoun Group)',zone:'مدينة الشروق',loc:'طريق السويس — أمام بوابة 3 مدينتي',t:[['غرفة + حديقة','68 م²','3,500,000'],['غرفتين','','4,200,000']],pay:'بدون مقدم — تقسيط حتى 10 سنوات',del:'خلال 3 سنوات من التعاقد',note:'أسعار البداية اتحدثت أكتر من مرة حسب المرحلة — الرقم المعروض آخر تحديث، والتأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Palm Capital',dev:'TG Developments (Tahoun Group)',zone:'مدينة الشروق',loc:'المدخل الثالث — محور جمال عبد الناصر',t:[['غرفتين + حديقة','122 م²','5,150,000'],['دوبلكس','340 م²','14,150,000']],pay:'مقدم 10% — تقسيط حتى 7 سنوات (حتى 10 سنوات بمقدم أعلى)',del:'2028'},
+ {a:'shorouk',k:'res',name:'Aljar British District',dev:'Aljar Developments',zone:'مدينة الشروق',loc:'طريق السويس — أمام بوابة 4 مدينتي',t:[['غرفة (مرحلة York الفندقية)','من 64 م²','3,200,000'],['غرفتين','95 – 115 م²',''],['3 غرف','130 – 190 م²','']],pay:'مقدم 10% + 10% عند الاستلام — تقسيط حتى 7 سنوات',del:'2028 – 2029',note:'فيه جامعة بريطانية ومجمع طبي ومول داخل المشروع.'},
+ {a:'shorouk',k:'res',name:'Al Burouj',dev:'Imkan Misr',zone:'مدينة الشروق',loc:'طريق القاهرة – الإسماعيلية الصحراوي',t:[['غرفة','70 م²','5,820,000'],['غرفتين','106 م²','8,900,000'],['3 غرف','132 م²','9,700,000'],['تاون هاوس','من 156 م²','11,900,000'],['فيلات','من 263 م²','19,300,000']],pay:'بدون مقدم — تقسيط حتى 10 سنوات (تختلف حسب المرحلة والنوع)',del:'مراحل من 2026 حتى 2030 — فيه مراحل اتسلمت وساكنة'},
+ {a:'shorouk',k:'res',name:'Wesal (Wesal Residence + Wesal Views)',dev:'Founders — الأهلي صبور',zone:'مدينة الشروق',loc:'كم 30 طريق السويس — أمام مدينتي',t:[['شقق Wesal Residence','','9,500,000'],['شقق Wesal Views','','10,000,000']],pay:'مقدم 5% — تقسيط حتى 10 سنوات بدون فوائد',del:'Wesal Residence — استلام فوري'},
+ {a:'shorouk',k:'res',name:'Maadi View (Parkside)',dev:'AGEC Developments',zone:'مدينة الشروق',loc:'أمام بوابة 3 مدينتي',t:[['شقق ودوبلكس وتاون هاوس','','3,500,000']],pay:'مقدم 10% — تقسيط حتى 9 سنوات',del:'وحدات جاهزة في مراحل مكتملة',note:'أسعار المخزون الجاهز تختلف عن تحت الإنشاء — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'El Patio Sola',dev:'La Vista Developments',zone:'مدينة الشروق',loc:'طريق السويس — أمام مدينتي',t:[['غرفتين','123 م²','8,200,000'],['3 غرف','من 154 م²','9,900,000'],['بنتهاوس','','10,300,000'],['دوبلكس','328 م²','21,100,000']],pay:'مقدم 5% — تقسيط حوالي 8 سنوات',del:'أكتوبر 2029 — نصف تشطيب'},
+ {a:'shorouk',k:'res',name:'El Patio Casa',dev:'La Vista Developments',zone:'مدينة الشروق',loc:'داخل مدينة الشروق',t:[['شقق وبنتهاوس ودوبلكس وتوين وتاون هاوس وفيلات','','']],ask:1,pay:'مقدم 20% — تقسيط 4 سنوات (المخزون الحالي)',del:'مراحل تم تسليمها — مخزون متبقي محدود',note:'أسعار الإطلاق القديمة لم تعد سارية — سعر المخزون المتبقي عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'El Patio 5 East',dev:'La Vista Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['تاون هاوس','232 م²','23,500,000'],['توين هاوس','من 220 م²','27,400,000']],pay:'مقدم 20% — تقسيط 4 سنوات',del:'2026 — مراحل جاهزة، مخزون متبقي'},
+ {a:'shorouk',k:'res',name:'El Patio Prime',dev:'La Vista Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['تاون هاوس','من 205 م²','24,200,000'],['توين هاوس','من 255 م²','30,400,000'],['فيلات','من 288 م²','37,600,000']],pay:'مقدم 20% — تقسيط 4 سنوات',del:'أكتوبر 2026 — جاهز'},
+ {a:'shorouk',k:'res',name:'Mayan El Shorouk',dev:'STM Developments',zone:'مدينة الشروق',loc:'طريق السويس — بجوار الجار والباتيو صولا',t:[['غرفتين','93 – 160 م²','7,200,000'],['3 غرف','من 121 م²','7,000,000']],pay:'مقدم 10% — تقسيط حتى 10 سنوات',del:'يونيو 2027 — تشطيب كامل'},
+ {a:'shorouk',k:'res',name:'Livyn',dev:'Nakheel Developments',zone:'مدينة الشروق',loc:'على طريق السويس مباشرة',t:[['غرفة','77 م²','3,500,000'],['غرفتين','120 م²','4,600,000'],['3 غرف','148 م²','5,700,000'],['4 غرف','196 م²','7,700,000']],pay:'مقدم 10% — تقسيط حتى 10 سنوات',del:'2029'},
+ {a:'shorouk',k:'res',name:'Lora Eastfield',dev:'Zaeem Holding',zone:'مدينة الشروق',loc:'الحي الثامن — طريق الشروق',t:[['شقق 2 – 4 غرف','','3,374,280']],del:'الربع الأخير 2028',note:'الرقم المعروض سعر الإطلاق — أسعار القائمة الحالية عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Palencia El Shorouk',dev:'K Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['شقق 1 – 3 غرف','133 – 170 م²','3,411,030']],del:'الربع الثاني 2028',note:'الرقم المعروض سعر الإطلاق — أسعار المرحلة الحالية عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Sky',dev:'Better House Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['شقق 1 – 3 غرف','','3,109,050']],del:'الربع الثاني 2028',note:'الرقم المعروض سعر الإطلاق.'},
+ {a:'shorouk',k:'res',name:'Geran Residence',dev:'Osool Developments',zone:'مدينة الشروق',loc:'محور جنيفة (جنيفا)',t:[['غرفة','75 م²','4,700,000'],['غرفتين','145 م²','6,000,000'],['3 غرف','180 – 200 م²','6,000,000'],['تاون هاوس','','14,000,000'],['فيلات','','18,000,000']],pay:'مقدم 15% + 10% بعد 3 شهور — الباقي على 5 سنوات',note:'البيانات من بوابات عقارية — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Elaia',dev:'AJAD Developments',zone:'مدينة الشروق',loc:'على حدود الشروق ونيو هليوبوليس — محور الأمل',t:[['استوديو','من 49 م²','2,470,000'],['غرفتين','100 – 137 م²','6,200,000'],['3 غرف','128 – 174 م²','6,800,000'],['تاون هاوس','150 – 162 م²','11,000,000'],['فيلات','170 – 260 م²','']],pay:'مقدم 5% — تقسيط حتى 12 سنة',del:'2029 – 2030 حسب المرحلة',note:'مشروع حدودي بين الشروق ونيو هليوبوليس — هتلاقيه معروض في المنطقتين.'},
+ {a:'shorouk',k:'res',name:'City One',dev:'A One Group',zone:'مدينة الشروق',loc:'قرب بوابة 1 وكارفور الشروق',t:[],ask:1,pay:'تقسيط حتى 10 سنوات — المقدم عند الاستفسار',del:'خلال 3 سنوات من التعاقد حسب المرحلة',note:'مشروع على 304 فدان — أنواع الوحدات والأسعار عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Belcon',dev:'Belcon Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['شقق 2 – 3 غرف','','4,800,000']],del:'جاهز للسكن — استلام فوري'},
+ {a:'shorouk',k:'res',name:'Cleopatra Palace',dev:'Cleopatra Group',zone:'مدينة الشروق',loc:'الحي الخامس',t:[['شقق 1 – 5 غرف','','11,493,889']],del:'جاهز للسكن',note:'الرقم المعروض سعر الإطلاق — الأسعار الحالية عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'El Shorouk Springs',dev:'Hassan Allam Properties',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['فيلات 4 غرف','','']],ask:1,del:'جاهز للسكن',note:'الأسعار عند الطلب من المطور — غير منشورة.'},
+ {a:'shorouk',k:'res',name:'Al Shorouk 2000',dev:'Dorra Group',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['فيلات كبيرة 6 – 7 غرف','','']],ask:1,del:'جاهز للسكن',note:'الأسعار عند الطلب من المطور — غير منشورة.'},
+ {a:'shorouk',k:'res',name:'Divina Gardens',dev:'Atric Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[],ask:1,del:'جاهز للسكن',note:'الأسعار عند الطلب من المطور — غير منشورة.'},
+ {a:'shorouk',k:'res',name:'East Cairo / Cairo Cannes',dev:'Leopard Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['شقق (East Cairo)','','3,300,000'],['وحدات (Cairo Cannes)','','9,287,600']],pay:'مقدم 10% — تقسيط حتى 10 – 12 سنة',note:'يُسوَّق باسمين على البوابات — العلاقة بينهم والتفاصيل عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Meraki Residence (M11)',dev:'Meraki Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات سكنية','','17,277,065']],note:'الرقم من بوابة مجمعة — التفاصيل عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Stella Location / Stella Heliopolis',dev:'RFCO Developments / Remco',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['Stella Location','','4,200,000'],['Stella Heliopolis','','']],pay:'مقدم 20% — تقسيط 4 سنوات (Stella Location)',note:'مشروعان منفصلان بنفس الاسم التجاري — حالة البيع البرايمري الحالية عند الاستفسار.'},
+ {a:'shorouk',k:'res',name:'Ivy Residence / Life View',dev:'AGEC Developments / IC Group',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات سكنية كبيرة','','']],ask:1,note:'مشروعان منفصلان — الأسعار عند الطلب من المطور، غير منشورة.'},
+ {a:'shorouk',k:'res',name:'El Patio 4',dev:'La Vista Developments',zone:'مدينة الشروق',loc:'وسط الشروق — قرب نادي هليوبوليس والجامعة البريطانية',t:[['فيلات وتوين وتاون هاوس','','']],ask:1,del:'مكتمل وجاهز',note:'المطور بيطرح وحدات محدودة من وقت للتاني — التوفر والسعر عند الاستفسار.'}
+,
+ // ---------- مدينة الشروق — تجاري وطبي ----------
+ {a:'shorouk',k:'mall',name:'Bloom Mall',dev:'Egyptian Developers',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['مكاتب وعيادات','','1,560,000'],['محلات','','3,520,000']],pay:'مقدم 10% — تقسيط حتى 5 سنوات',del:'2026'},
+ {a:'shorouk',k:'mall',name:'Jaya East Mall',dev:'Egyptian Developers',zone:'مدينة الشروق',loc:'محور جمال عبد الناصر — أمام سكن مصر',t:[['عيادات ومكاتب صغيرة','','2,470,000'],['محلات','','6,000,000'],['صيدلية','','18,500,000']],pay:'مقدم 10% — تقسيط حتى 5 سنوات',del:'2026',note:'فيه قاعات سينما داخل المول.'},
+ {a:'shorouk',k:'mall',name:'Atracta Mall',dev:'Egyptian Developers',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['مكاتب وعيادات','من 31 م²','2,600,000'],['محلات','من 27 م²','6,490,000']],pay:'مقدم 5% — تقسيط 4 – 9 سنوات'},
+ {a:'shorouk',k:'mall',name:'Town Center 2',dev:'Smart Group Holding',zone:'مدينة الشروق',loc:'محور جنيفة — أمام سوديك إيست وحي نيو هليوبوليس الخامس',t:[['مكاتب وعيادات','من 34 م²','2,400,000'],['محلات دور أرضي','60 – 120 م²','9,780,000']],pay:'مقدم من 5% — تقسيط حتى 8 سنوات',note:'ليه أكتر من خطة سداد منشورة — التفاصيل عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Park U Mall',dev:'Sakan Developments',zone:'مدينة الشروق',loc:'محور الحرية — أمام سنترال الشروق 2',t:[['تجاري وإداري وطبي وترفيهي','','']],from:'3,700,000',pay:'مقدم 10% — تقسيط حتى 8 سنوات',del:'2029',note:'أول مول ترفيهي مفتوح في الشروق — منطقة ترفيه مستقلة 5,200 م². المرحلة الأولى اتباعت بالكامل.'},
+ {a:'shorouk',k:'mall',name:'Triple Hub',dev:'Gosour Developments',zone:'مدينة الشروق',loc:'محور جمال عبد الناصر',t:[['محلات ومكاتب وعيادات وترفيهي','','']],ask:1,pay:'مقدم 5% — تقسيط 7 – 10 سنوات',note:'الأسعار المنشورة متضاربة جدًا بين المصادر (1,695,000 مقابل 4,400,000) — السعر المؤكد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'A District Mall (E District)',dev:'UE Developments',zone:'مدينة الشروق',loc:'الحي السابع — قرب الجامعة الفرنسية وأكاديمية الشروق',t:[['وحدات طبية','من 35 م²','2,360,000'],['محلات','من 57 م²','11,000,000']],pay:'مقدم 10% — تقسيط 7 سنوات',del:'2029'},
+ {a:'shorouk',k:'mall',name:'Mint Mall',dev:'&Co Development',zone:'مدينة الشروق',loc:'الحي السابع',t:[['عيادات','31 – 147 م²','2,015,000'],['محلات','51 – 107 م²','7,300,000']],pay:'مقدم 10%',del:'خلال 36 شهر من التعاقد'},
+ {a:'shorouk',k:'mall',name:'Eagle Hub Mall',dev:'Eagle Group Developments',zone:'مدينة الشروق',loc:'الشروق 1 — الحي التاسع، قرب طريق السويس ومحطة LRT',t:[['محلات ومكاتب وعيادات','من 40 م²','3,500,000']],pay:'مقدم 10% — تقسيط حتى 6 سنوات',del:'خلال سنة ونص من التعاقد'},
+ {a:'shorouk',k:'mall',name:'H1 Mall',dev:'Alchemy Developments (Al Kami)',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['تجاري وإداري وطبي','','']],ask:1,pay:'تقسيط حتى 6 سنوات',note:'مفيش سعر بداية منشور — عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'5 Days Mall',dev:'Adds Developments (ADDs)',zone:'مدينة الشروق',loc:'محور جمال عبد الناصر',t:[['وحدات فندقية','من 50 م²','4,000,000'],['محلات','من 37 م²','6,500,000']],pay:'بدون مقدم — تقسيط 8 سنوات أقساط متساوية',del:'خلال 4 سنوات'},
+ {a:'shorouk',k:'mall',name:'3 Sides Mall',dev:'Nawassy Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['محلات جاهزة','من 40 م²','9,240,000']],pay:'مقدم 20 – 25% — تقسيط 5 – 6 سنوات',del:'وحدات جاهزة'},
+ {a:'shorouk',k:'mall',name:'Mercado Mall',dev:'ASWAQ Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','2,250,000']],pay:'مقدم 20% — تقسيط 6 سنوات'},
+ {a:'shorouk',k:'mall',name:'Arena Mall',dev:'ASWAQ Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','2,613,000']],pay:'تقسيط 4 سنوات',note:'الأسعار المنشورة متضاربة (2,613,000 مقابل 4,800,000) — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Castle El Shorouk Mall',dev:'AG Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','9,000,000']],note:'رقم بوابة واحد — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Capital El Shorouk Mall',dev:'AG Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','5,000,000']],note:'رقم بوابة واحد — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Palm Hub Mall',dev:'TG Developments',zone:'مدينة الشروق',loc:'مدخل الشروق الثالث',t:[['تجاري وإداري','','']],ask:1,del:'2027',note:'مساحة 8,000 م² — 3 أدوار. مفيش سعر بداية مطور منشور.'},
+ {a:'shorouk',k:'mall',name:'Palm Square Mall',dev:'TG Developments',zone:'مدينة الشروق',loc:'طريق السويس — أمام أوبن إير مول مدينتي',t:[['وحدات تجارية','','']],ask:1,note:'مساحة 10,000 م² بواجهة 300 م. مفيش سعر بداية مطور منشور.'},
+ {a:'shorouk',k:'mall',name:'Lora Street Mall',dev:'Zaeem Holding',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','5,000,000']],note:'رقم بوابة واحد بدون تفصيل لكل نوع — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Cielo Mall',dev:'Urban Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','5,000,000']],note:'رقم بوابة واحد — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Joya Mall',dev:'Darna Real Estate',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','3,000,000']],note:'رقم بوابة واحد ومتضارب مع قوائم تانية — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'The Square Mall',dev:'Value Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','1,375,000']],note:'رقم بوابة واحد — التأكيد عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Solaria Mall / Vista Mall',dev:'ASWAQ Developments / Gate Developments',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['تجاري وإداري','','']],ask:1,note:'مولان مُسوَّقان على البوابات بدون أسعار بداية منشورة — التفاصيل عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Sedra Mall / Eagle 85 / Nova Mall / Sewar Mall',dev:'مطورون متعددون',zone:'مدينة الشروق',loc:'مدينة الشروق',t:[['وحدات تجارية','','']],ask:1,note:'أسماء مولات مُسوَّقة على البوابات بدون شروط بيع برايمري منشورة — التفاصيل عند الاستفسار.'},
+ {a:'shorouk',k:'mall',name:'Value Medical City (VMC)',dev:'Value Developments',zone:'مدينة الشروق',loc:'محور جمال عبد الناصر — حدود الشروق ونيو هليوبوليس، أمام ميدان المستقبل',t:[['عيادات','من 37 م²','3,178,500'],['مركز أشعة','155 م²','14,460,000']],pay:'مقدم 5% — تقسيط حتى 78 شهر',del:'ديسمبر 2028',note:'مدينة طبية متكاملة بشراكة مستشفى بريطاني — مخطط لها أكتر من 1,000 عيادة. الأسعار من قوائم وحدات حالية.'}
+,
+ // ---------- طريق السويس ونيو هليوبوليس ----------
+ {a:'suez',k:'res',name:'SODIC East',dev:'SODIC Developments',zone:'نيو هليوبوليس',loc:'شمال نيو هليوبوليس — بين طريق السويس والإسماعيلية، بجوار الشروق',t:[['غرفة (مرحلة The Lakes)','76 م²','6,700,000'],['غرفتين','123 م²','10,900,000'],['3 غرف','149 م²','13,200,000'],['دوبلكس','200 م²','17,700,000'],['بنتهاوس','223 م²','26,081,000'],['تاون هاوس','201 – 234 م²','29,638,000'],['فيلات','208 – 392 م²','40,003,000']],pay:'مقدم 1.5% — تقسيط ربع سنوي حتى 10 سنوات (المرحلة الحالية)',del:'مراحل ساكنة من 2022 — المرحلة الجديدة 2030'},
+ {a:'suez',k:'res',name:'Talala (طلالة)',dev:'Madinet Masr',zone:'نيو هليوبوليس',loc:'نيو هليوبوليس — قرب بوابة 4 وطريق السويس ومحور الأمل',t:[['غرفة','48 – 72 م²','4,606,765'],['استوديو','36 – 77 م²','4,934,531'],['غرفتين','100 – 132 م²','9,820,412'],['3 غرف','124 – 200 م²','11,358,911'],['تاون هاوس','166 – 176 م²','13,450,074'],['دوبلكس','167 – 245 م²','16,579,029'],['فيلات','178 – 288 م²','18,863,464']],pay:'مقدم 5% — تقسيط حتى 15 سنة',del:'موجات تسليم أغسطس 2029 ومايو 2031',note:'كل الوحدات تشطيب كامل.'},
+ {a:'suez',k:'res',name:'New Kairo',dev:'G Developments',zone:'نيو هليوبوليس',loc:'جنوب نيو هليوبوليس — على طريق السويس مباشرة أمام مدينتي',t:[['غرفة','80 م²','8,000,000'],['3 غرف','150 م²','15,000,000'],['تاون هاوس','180 م²','19,300,000'],['توين هاوس','197 م²','23,000,000'],['فيلات','260 م²','33,000,000']],pay:'مقدم 5% + 5% بعد 3 شهور — تقسيط حتى 8.5 سنة',del:'ديسمبر 2028',note:'سعر البداية لإصدار الوحدات الأصغر (Krypton) — قائمة الإطلاق الرئيسية تبدأ من 12,000,000. المشروع فيه ملعب جولف 18 حفرة.'},
+ {a:'suez',k:'res',name:'Jadinah (جادينة)',dev:'Misr El Gadida for Housing (HHD)',zone:'نيو هليوبوليس',loc:'وسط نيو هليوبوليس — أمام جهاز المدينة، ميدان البارون',t:[['غرفتين','111 – 121 م²','4,551,000'],['3 غرف','134 – 181 م²','6,400,000'],['بنتهاوس','236 م²','9,900,000'],['دوبلكس','243 م²','9,960,000']],pay:'مقدم 5% — تقسيط حتى 10 سنوات',del:'خلال 4 سنوات من التعاقد (متوقع أكتوبر 2029)',note:'فيه وحدات تجارية وإدارية 80 – 130 م² خارج البوابات — أسعارها غير منشورة.'},
+ {a:'suez',k:'res',name:'Rock White',dev:'Rock Developments (El Batal)',zone:'نيو هليوبوليس',loc:'أمام جهاز مدينة نيو هليوبوليس — قرب طريق السويس',t:[['3 غرف','124 – 236 م²','6,553,319']],pay:'مقدم 8% — تقسيط 8 سنوات',del:'2028',note:'تشطيب كامل — وفيه منطقة تجارية 12,000 م² داخل المشروع أسعارها غير منشورة.'},
+ {a:'suez',k:'res',name:'Rock Green',dev:'Rock Developments (El Batal)',zone:'نيو هليوبوليس',loc:'بجوار الشروق — دقيقة من طريق السويس ومحور البارون',t:[['3 غرف','125 – 236 م²','5,544,869'],['غرفتين','116 م²','5,933,651'],['تاون هاوس','264 – 343 م²','16,993,341']],pay:'مقدم 8% — تقسيط حتى 8 سنوات',del:'أبريل 2029 — نصف تشطيب'},
+ {a:'suez',k:'res',name:'Elaia (إيلايا)',dev:'AJAD Developments',zone:'نيو هليوبوليس',loc:'محور الأمل — على طريق السويس، حدود نيو هليوبوليس والشروق',t:[['استوديو','من 49 م²','2,470,000'],['3 غرف','128 – 140 م²','6,390,000'],['تاون هاوس','150 – 162 م²','11,730,000'],['فيلات','190 – 260 م²','16,880,000']],pay:'مقدم 5 – 10% — تقسيط حتى 12 سنة',del:'المرحلة الأولى نهاية 2029',note:'مشروع حدودي — هتلاقيه معروض كمان في مشاريع الشروق.'},
+ {a:'suez',k:'res',name:'Lavida (لافيدا)',dev:'MG Developments',zone:'نيو هليوبوليس',loc:'نيو هليوبوليس',t:[['3 غرف','127 – 151 م²','4,350,000']],pay:'مقدم 25% — الباقي على 1 – 4 سنوات',del:'جاهز للسكن — تسليم من نوفمبر 2026',note:'البيانات من مصدر مجمع واحد — التأكيد عند الاستفسار.'},
+ {a:'suez',k:'res',name:'Sky New Heliopolis',dev:'Better House',zone:'نيو هليوبوليس',loc:'المدينة الطبية — نيو هليوبوليس',t:[['3 غرف','135 – 220 م²','4,576,500']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'ديسمبر 2029 تقريبًا',note:'البيانات من مصدر مجمع واحد — التأكيد عند الاستفسار.'},
+ {a:'suez',k:'res',name:'Taj City',dev:'Madinet Masr',zone:'طريق السويس',loc:'طريق السويس × الطريق الدائري — أمام JW Marriott',t:[['استوديو (مرحلة Étaje)','37 م²','5,722,056'],['شقق','51 – 133 م²','5,722,603'],['دوبلكس','115 – 208 م²','11,716,432'],['فيلات Kinda','','53,028,424']],pay:'مقدم 5% — تقسيط حتى 10 سنوات (حتى 13 سنة في عروض محدودة)',del:'مرحلة Étaje — سبتمبر 2030؛ مراحل سابقة اتسلمت وساكنة',note:'على طريق السويس لكن خارج نيو هليوبوليس — يُسوَّق ضمن القاهرة الجديدة.'},
+ {a:'suez',k:'res',name:'Sarai',dev:'Madinet Masr',zone:'طريق السويس',loc:'طريق السويس × محور الأمل — أمام مدينتي، 5 دقائق من مدخل العاصمة',t:[['شقق Sarai Royal Residence','','3,708,705'],['شقق Elm Tree Park','','4,070,000'],['شقق Club Views','','5,030,000'],['شقق ESSE Residence','','6,120,000'],['شقق Sheya','','7,690,000'],['فيلات RAI Valleys','','20,200,000']],pay:'مقدم 1.5% — تقسيط حتى 13 سنة (فيلات RAI: مقدم 10% — 9 سنوات)',del:'من سنة لـ 4 سنوات حسب الكلستر',note:'على طريق السويس لكن خارج نيو هليوبوليس — يُسوَّق ضمن القاهرة الجديدة/المستقبل.'},
+ {a:'suez',k:'mall',name:'Midway',dev:'HDG (Heliopolis Developers Group)',zone:'نيو هليوبوليس',loc:'قلب نيو هليوبوليس — دقيقتين من البوابة الرئيسية، قريب من طريق السويس',t:[['محلات','30 – 2,000 م²',''],['عيادات','من 38 م²','']],ask:1,note:'أول مركز تجاري وطبي في نيو هليوبوليس — مفيش قائمة أسعار حالية منشورة (آخر قائمة منشورة من 2020).'},
+ {a:'suez',k:'mall',name:'Étaje Mall (Taj City)',dev:'Madinet Masr',zone:'طريق السويس',loc:'داخل Taj City — واجهة طريق السويس',t:[['تجاري وإداري وطبي','','5,000,000']],pay:'مقدم 3% — تقسيط حتى 10 سنوات',note:'رقم إعلان الإطلاق — قائمة توفر أخرى بتبدأ من 7,520,000. التأكيد عند الاستفسار.'},
+ {a:'suez',k:'mall',name:'D2N Mall (Day to Night) — Sarai',dev:'Madinet Masr',zone:'طريق السويس',loc:'بوابة Sarai — طريق السويس × محور الأمل',t:[['مكاتب','من 46 م²','7,400,000'],['عيادات','من 72 م²','10,800,000'],['محلات','من 67 م²','11,600,000'],['مطاعم وكافيهات (F&B)','177 – 367 م²','48,000,000']],pay:'مقدم 10% — تقسيط حتى 15 سنة',del:'خلال 4 سنوات (تسليمات من 2030)'},
+ {a:'suez',k:'mall',name:'HHD Entertainment & Commercial Destination',dev:'Heliopolis Housing & Development (HHD)',zone:'نيو هليوبوليس',loc:'نيو هليوبوليس — 75 فدان',t:[],ask:1,note:'وجهة ترفيهية وتجارية وفندقية معلنة (مدينة ملاهي ومول وفندق وقاعات) — لسه في مرحلة التصميم ومفيش وحدات معروضة للبيع.'}
+,
+ // ---------- مدينة بدر ----------
+ {a:'badr',k:'res',name:'Lora (Lora City)',dev:'Zaeem Holding',zone:'مدينة بدر',loc:'خلف جهاز مدينة بدر — قرب مجمع المدارس الدولية والجامعة الروسية',t:[['شقق','65 – 159 م²','']],ask:1,pay:'خطط مرنة حتى 10 سنوات — مقدم من 10%',del:'متوقع 2028',note:'أول كمبوند ذكي في بدر (450 وحدة + مول خاص) — المطور لم ينشر قائمة أسعار رسمية بعد، فالسعر عند الاستفسار.'},
+ {a:'badr',k:'res',name:'Heaven Gardens',dev:'Eagle Group Developments',zone:'مدينة بدر',loc:'غرب بدر على طريق السويس — مدخل المدينة، قرب محور الأمل',t:[['شقق ودوبلكس وبنتهاوس','81 – 181 م²','1,960,000']],pay:'مقدم 10 – 30% — تقسيط 5 – 8 سنوات',del:'2026 – 2028 (تختلف حسب المصدر)',note:'الأسعار المنشورة متضاربة بين المصادر — الرقم المعروض من أحدث بيانات وحدات، والتأكيد عند الاستفسار.'},
+ {a:'badr',k:'res',name:'Lake Yard Residence',dev:'AWJ Developments',zone:'مدينة بدر',loc:'الحي المتميز — المدخل الرئيسي من طريق السويس',t:[['شقق 3 غرف','152 – 210 م²','3,075,000']],pay:'مقدم 15% — تقسيط 6 سنوات (حتى 8 سنوات بمقدم أعلى)',del:'2026'},
+ {a:'badr',k:'res',name:'Retal Compound',dev:'El Tameer Group',zone:'مدينة بدر',loc:'الحي المتميز — بجوار داون تاون بدر',t:[['غرفتين','117 م²','2,000,000'],['3 غرف','152 م²','2,800,000']],pay:'مقدم من 10% — تقسيط حتى 7 سنوات',del:'2028',note:'الأسعار من إعلانات المطور المباشرة — مفيش قائمة إطلاق رسمية لكل الأنواع.'},
+ {a:'badr',k:'res',name:'Mira Compound',dev:'TED Developments (Trust Egypt)',zone:'مدينة بدر',loc:'محور المشير أحمد إسماعيل — أمام محطة LRT',t:[['شقق','120 – 155 م²','1,500,000']],pay:'مقدم 10% — تقسيط حتى 8 سنوات',del:'2028',note:'سعر البداية المنشور يتراوح بين 1,500,000 و2,206,250 حسب المصدر — التأكيد عند الاستفسار.'},
+ {a:'badr',k:'res',name:'Cyan II',dev:'AMAIR Real Estate Development',zone:'مدينة بدر',loc:'مدينة بدر',t:[['3 غرف','من 115 م²','2,415,600']],pay:'مقدم من 20% — تقسيط حتى 100 شهر بدون فوائد',del:'خلال 3 سنوات',note:'سعر البداية اتحدث من 1,955,000 (ديسمبر 2025) لـ 2,415,600 (مايو 2026).'},
+ {a:'badr',k:'res',name:'Green Life Compound',dev:'Tesla Developments',zone:'مدينة بدر',loc:'الحي الرابع — قرب الحي المتميز ونيو هليوبوليس',t:[['غرفتين','80 م²','']],ask:1,del:'التنفيذ وصل حوالي 30% — التسليم خلال سنتين حسب المطور',note:'مفيش قائمة أسعار مطور منشورة — السعر عند الاستفسار.'},
+ {a:'badr',k:'res',name:'Capital Life',dev:'AWJ Developments + Elegance Developments',zone:'مدينة بدر',loc:'الحي المتميز',t:[['فيلات وعمارات سكنية','','']],ask:1,note:'125 فيلا + 25 عمارة — تقارير 2023 قالت إنه اتسوق بالكامل؛ الحالة الحالية والمخزون المتبقي عند الاستفسار.'},
+ {a:'badr',k:'mall',name:'Urban Mall',dev:'AWJ Developments + Elegance Developments',zone:'مدينة بدر',loc:'الحي المتميز — أمام الحديقة المركزية، قرب الجامعات ومحطة LRT',t:[['تجاري وإداري وطبي','من 50 م²','4,500,000']],pay:'مقدم 10% — تقسيط 5 سنوات',del:'2027',note:'مفيش أسعار بداية لكل نوع (تجاري/إداري/طبي) منشورة — بداية إجمالية بس.'},
+ {a:'badr',k:'mall',name:'Badr Downtown',dev:'Zaeem Holding',zone:'مدينة بدر',loc:'وسط مدينة بدر — دقيقتين من طريق السويس',t:[['محلات','25 – 500 م²','4,504,729'],['مكاتب وعيادات','35 – 60 م²','']],pay:'مقدم 40% — الباقي على 5 سنوات',del:'المرحلتين 1 و2 جاهزين (الأولى افتتحت) — المرحلة 3 بتتباع دلوقتي',note:'ميجا مول: تجاري وإداري وطبي وفندقي وسينما — الأسعار بالمتر تختلف حسب الدور.'},
+ {a:'badr',k:'mall',name:'Mid Town Mall',dev:'Zaeem Holding',zone:'مدينة بدر',loc:'بجوار سنترال بدر — أمام حي المخابرات والحي الأول',t:[['محلات','من 21 م²',''],['مطاعم وهايبر (دور سفلي)','45 – 800 م²',''],['عيادات','من 45 م²','']],ask:1,pay:'مقدم 10% — تقسيط حتى 7 سنوات',del:'2027',note:'البيع بالمتر: بيبدأ من 73,500 ج.م للمتر (الدور الأول) و75,000 ج.م للعيادات — سعر الوحدة حسب مساحتها ودورها.'},
+ {a:'badr',k:'mall',name:'Mall Misr (مول مصر بدر)',dev:'Zaeem Holding',zone:'مدينة بدر',loc:'مدينة بدر',t:[['تجاري وترفيهي — 4 أدوار','','']],ask:1,note:'المطور بيوصفه بأكبر مولات بدر — الأسعار وخطط السداد غير منشورة.'},
+ {a:'badr',k:'mall',name:'Qomor Business Plaza',dev:'El Shihry Developments',zone:'مدينة بدر',loc:'الحي المتميز الشمالي — دقيقة من محطة LRT، 3 دقائق من طريق السويس',t:[['إداري وطبي','من 40 م²','1,000,000'],['محلات','من 30 م²','2,800,000']],pay:'مقدم 5 – 10% — تقسيط 6 – 10 سنوات',del:'أغسطس 2029 (حسب عرض مؤرخ)',note:'أول ستريب مول في بدر — أرقام البداية من تسويق حديث، والتفاصيل عند الاستفسار.'},
+ {a:'badr',k:'mall',name:'Eagle Plaza',dev:'Eagle Group',zone:'مدينة بدر',loc:'189 طريق الفريق سعد الدين الشاذلي — منطقة الخدمات، قرب مستشفى بدر',t:[['تجاري وإداري وطبي','','']],ask:1,del:'الافتتاح قريب حسب المطور',note:'مفيش أسعار موثقة منشورة للمشروع — عند الاستفسار فقط.'},
+ {a:'badr',k:'mall',name:'Eagle Mall',dev:'Eagle Group',zone:'مدينة بدر',loc:'طريق المشير أحمد بدوي — ميدان النصر، فوق بنك مصر',t:[['تجاري وإداري','','']],ask:1,del:'مول قائم وشغال',note:'مول قائم وعملي — أي مخزون برايمري متبقي غير موثق، والتفاصيل عند الاستفسار.'},
+ {a:'badr',k:'mall',name:'Arkan Mall / AR 35 Mall',dev:'Arkan Developments',zone:'مدينة بدر',loc:'الحي الأول — مجمع البنوك، قرب بنك مصر وبنك الإسكان والتعمير',t:[['محلات ومكاتب وعيادات','14 – 107 م²','']],ask:1,pay:'مقدم 25% — تقسيط حتى 5 سنوات',del:'2027',note:'البيع بالمتر: الإداري من 40,000 – 60,000 ج.م للمتر (تختلف حسب المصدر) — سعر الوحدة عند الاستفسار.'},
+ {a:'badr',k:'mall',name:'Dalla Mall (دلة مول)',dev:'Arab City Group (تسويق)',zone:'مدينة بدر',loc:'حي الأندلس — على شارع رئيسي، قرب طريق الروبيكي والدائري الإقليمي',t:[['محلات','14 – 58 م²',''],['إداري وطبي','40 – 73 م²','']],ask:1,pay:'مقدم 15 – 25% — تقسيط حتى 6 – 7 سنوات',note:'الأسعار غير منشورة على صفحة المشروع — عند الاستفسار.'}
+,
+ // ---------- القاهرة الجديدة — سكني ----------
+ {a:'newcairo',k:'res',name:'ZED East',dev:'ORA Developers',zone:'القاهرة الجديدة',loc:'التجمع السادس — نهاية شارع التسعين الجنوبي، الدائري الأوسط',t:[['استوديو','65 م²','8,900,000'],['شقق','86 – 193 م²','11,700,000'],['دوبلكس','174 – 206 م²','27,000,000'],['تاون هاوس','215 م²','38,000,000'],['فيلات','250 – 290 م²','57,000,000']],pay:'مقدم 5% — تقسيط 8 – 10 سنوات',del:'أكتوبر 2030 (المراحل الحالية)',note:'فيه قوائم تانية بتبدأ من 5,800,000 لوحدات أصغر — السعر حسب المرحلة والوحدة.'},
+ {a:'newcairo',k:'res',name:'Solana East',dev:'ORA Developers',zone:'القاهرة الجديدة',loc:'التجمع الخامس — الجولدن سكوير، أمام هايد بارك',t:[['شقق فندقية GARDINN','من 62 م²','8,975,000'],['شقق','57 – 177 م²','12,112,000'],['تاون هاوس','198 م²','44,094,000'],['فيلات','240 – 369 م²','58,000,000'],['مكاتب','92 – 104 م²','22,045,000']],pay:'مقدم 5% — تقسيط 9 سنوات',del:'2027 – 2030 حسب المرحلة'},
+ {a:'newcairo',k:'res',name:'Hyde Park Central',dev:'Hyde Park Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس — على الدائري الأوسط مباشرة، أمام هايد بارك',t:[['غرفة (Water Residence)','من 63 م²','6,300,000'],['غرفة (Central Residence)','93 م²','8,700,000'],['غرفتين','','9,500,000'],['3 غرف','','13,090,000']],pay:'مقدم 5% + 5% بعد 3 شهور — تقسيط حتى 10 سنوات',del:'خلال 4 سنوات من التعاقد'},
+ {a:'newcairo',k:'res',name:'One Hyde Park',dev:'Hyde Park Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس — داخل هايد بارك، قرب شارع التسعين',t:[['غرفة','73 م²','6,870,000'],['غرفتين','','9,190,000'],['3 غرف','','12,820,000'],['تاون هاوس','196 – 198 م²','26,240,000'],['فيلات','','48,420,000']],pay:'مقدم 5% — تقسيط حتى 10 سنوات',del:'أغسطس 2030'},
+ {a:'newcairo',k:'res',name:'The Crest',dev:'IL Cazar Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس — التسعين الجنوبي × الدائري الأوسط',t:[['غرفة','80 م²','4,977,280'],['غرفتين','','6,510,207'],['3 غرف','','8,898,882'],['تاون هاوس','180 – 190 م²','21,070,216'],['فيلات','220 – 440 م²','28,624,713']],pay:'مقدم 2.5% (عرض محدود) — تقسيط 10 سنوات',del:'فيلات سبتمبر 2028 — شقق 2030'},
+ {a:'newcairo',k:'res',name:'Creek Town',dev:'IL Cazar Developments',zone:'القاهرة الجديدة',loc:'التجمع الأول — على طريق السويس مباشرة',t:[['غرفتين','128 م²','10,933,861'],['3 غرف','','13,600,000'],['دوبلكس','195 م²','19,306,930'],['تاون هاوس','185 – 210 م²','25,445,544'],['فيلات','305 – 420 م²','75,000,000']],pay:'مقدم 10% — تقسيط 8 – 10 سنوات',del:'ديسمبر 2026',note:'فيه تضارب منشور على حالة البيع (مخزون مطور ولا ريسيل) — التأكيد عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'Crescent Walk',dev:'Marakez',zone:'القاهرة الجديدة',loc:'التجمع السادس — بجوار ZED East، محور محمد نجيب',t:[['غرفة','93 م²','8,464,000'],['بنتهاوس','243 – 303 م²','23,957,000'],['تاون هاوس','206 – 236 م²','27,033,000'],['توين هاوس','268 – 273 م²','34,411,000'],['فيلات','233 – 403 م²','39,796,000']],pay:'مقدم 5% + 5% بعد 3 شهور — تقسيط 8 – 10 سنوات',del:'2029 – 2030 حسب القطعة (شرق/جنوب/وسط)'},
+ {a:'newcairo',k:'res',name:'Ever New Cairo',dev:'Cred Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس',t:[['غرفتين','130 م²','9,400,000'],['تاون هاوس','165 – 228 م²','15,747,400'],['توين هاوس','211 – 313 م²','22,840,300'],['فيلات','230 – 480 م²','30,327,400']],pay:'مقدم 5% — تقسيط حتى 8 – 10 سنوات',del:'حتى ديسمبر 2030 حسب المرحلة'},
+ {a:'newcairo',k:'res',name:'Nest',dev:'N Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس — خلف الجامعة الأمريكية، التسعين الجنوبي',t:[['غرفة','80 م²','6,818,000'],['غرفتين','','7,495,000'],['لوفت','130 م²','9,980,000'],['دوبلكس','285 م²','22,394,000']],pay:'مقدم 4% — تقسيط 8 سنوات',del:'ديسمبر 2029 — تشطيب كامل',note:'فيه أرقام مختلفة منشورة من مصادر تانية لمعظم بنود المشروع — التأكيد عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'El Patio Vida',dev:'La Vista Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس',t:[['3 غرف','158 – 214 م²','11,500,000'],['بنتهاوس ودوبلكس 4 غرف','','']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'أكتوبر 2029'},
+ {a:'newcairo',k:'res',name:'El Patio Riva',dev:'La Vista Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس — أمام La Vista City',t:[['بنتهاوس','85 – 208 م²','8,000,000'],['شقق','112 – 212 م²','8,500,000']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'فبراير 2030',note:'أرقام أقدم أقل من كده كانت أسعار إطلاق — المعروض قائمة المطور الحالية.'},
+ {a:'newcairo',k:'res',name:'El Patio Hills',dev:'La Vista Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس — فيلات فقط',t:[['تاون هاوس','من 180 م²','21,600,000'],['فيلات','218 – 475 م²','']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'2029'},
+ {a:'newcairo',k:'res',name:'Begonia Residence',dev:'Menassat Developments',zone:'القاهرة الجديدة',loc:'المستثمرين الجنوبية — التجمع الخامس',t:[['استوديو','42 م²','3,200,000'],['غرفة','58 م²','4,600,000'],['غرفتين','','6,800,000'],['3 غرف','','9,800,000'],['مكاتب (Begonia Walk)','من 33 م²','3,690,000'],['محلات (Begonia Walk)','من 22 م²','6,300,000']],pay:'مقدم 10% — تقسيط 8 – 10 سنوات',del:'أكتوبر 2029 (الشريط التجاري Begonia Walk سبتمبر 2029)'},
+ {a:'newcairo',k:'res',name:'Adagio',dev:'El Masria Group Developments',zone:'القاهرة الجديدة',loc:'الجولدن سكوير — محور محمد بن زايد، بجوار Layan',t:[['فيلات Violin','158 – 300 م²','17,300,000'],['نماذج Cello وPiano الأكبر','','']],pay:'بدون مقدم — تقسيط 10 سنوات',del:'2028',note:'أسعار النماذج الأكبر بتتبعت حسب النموذج عند الطلب.'},
+ {a:'newcairo',k:'res',name:'NOI',dev:'Urbnlanes Developments',zone:'القاهرة الجديدة',loc:'الجولدن سكوير — بجوار AUC',t:[['شقق فندقية','72 – 89 م²','8,051,000'],['دوبلكس','152 – 191 م²','22,589,000'],['S Villa','150 – 180 م²','23,000,000'],['تاون هاوس','192 م²','38,742,000'],['توين هاوس','327 م²','53,860,000']],note:'الأسعار من مصدر واحد — خطة السداد وموعد الاستلام عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'Notion',dev:'Town Writers',zone:'القاهرة الجديدة',loc:'بيت الوطن — امتداد الجولدن سكوير، جنب Address East',t:[['استوديوهات وشقق وفيلات','51 – 240 م²','']],from:'2,830,000',pay:'مقدم 6 – 10% — تقسيط 9 – 10 سنوات',del:'2030',note:'مفيش أسعار بداية لكل نوع منشورة — الرقم بداية إجمالية بس.'},
+ {a:'newcairo',k:'res',name:'Cavali Residence',dev:'Al Basiony Developments',zone:'القاهرة الجديدة',loc:'بيت الوطن — View Zone، جنب النادي الأهلي',t:[['شقق','39 – 168 م²','']],from:'2,826,365',pay:'مقدم 5% — تقسيط 9 – 10 سنوات',del:'2029',note:'مفيش أسعار بداية لكل نوع منشورة — الرقم بداية إجمالية بس.'},
+ {a:'newcairo',k:'res',name:'Solay',dev:'Living Yards',zone:'القاهرة الجديدة',loc:'بيت الوطن',t:[['شقق صغيرة','','3,300,000'],['تاون هاوس','240 – 268 م²','16,900,000'],['توين هاوس','من 311 م²','23,900,000']],pay:'مقدم 10% — تقسيط حتى 8 سنوات (للبيوت)',del:'2029'},
+ {a:'newcairo',k:'res',name:'Condo Park',dev:'El Nemr Developments',zone:'القاهرة الجديدة',loc:'بيت الوطن — الحي الثامن، أمام Patio Oro',t:[['غرفتين','من 120 م²','4,750,000'],['3 غرف','من 165 م²','6,270,000']],pay:'مقدم 10% — تقسيط 7 سنوات',note:'موعد الاستلام غير مؤكد رسميًا لحد دلوقتي — عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'90 Avenue',dev:'TBK Developments (Tabarak)',zone:'القاهرة الجديدة',loc:'التسعين الجنوبي — التجمع الخامس، أمام الجامعة الأمريكية',t:[['شقق 2 – 3 غرف','139 – 217 م²','13,283,600'],['دوبلكس','343 م²','42,323,400']],pay:'مقدم 5% — تقسيط حتى 6 سنوات (تختلف حسب المرحلة)',del:'مراحل مايو وديسمبر 2027'},
+ {a:'newcairo',k:'res',name:'Fifth Square',dev:'Al Marasem Development',zone:'القاهرة الجديدة',loc:'التسعين الشمالي — الجولدن سكوير، التجمع الخامس',t:[['شقق','48 – 276 م²','7,000,000'],['بنتهاوس','134 – 245 م²','12,295,880'],['دوبلكس','395 م²','50,000,000']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'أغلبه اتسلم 2024 – 2025 — دفعة أخيرة 2026 – 2027'},
+ {a:'newcairo',k:'res',name:'Palm Hills New Cairo',dev:'Palm Hills Developments',zone:'القاهرة الجديدة',loc:'التجمع الخامس — الجولدن سكوير، محور التسعين',t:[['وحدات سكنية','70 – 330 م²','8,300,000']],pay:'مقدم من 3% — تقسيط حتى 10 سنوات',del:'وحدات جاهزة ومراحل 2027 و2030',note:'سعر البداية بيختلف جدًا حسب المرحلة والوحدة (قوائم تانية بتبدأ من 4,900,000) — التأكيد عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'Mountain View iCity',dev:'Mountain View',zone:'القاهرة الجديدة',loc:'التجمع الخامس — الدائري الشرقي',t:[['وحدات سكنية (استوديو لحد فيلات)','50 – 565 م²','3,930,000']],pay:'مقدم 5% — تقسيط حتى 8 سنوات',del:'مراحل جاهزة وتسليمات حتى 2029',note:'سعر البداية لأصغر وحدة تحت الإنشاء — المخزون الجاهز بيبدأ من 10,750,000. متخلطش بينهم.'},
+ {a:'newcairo',k:'res',name:'Villette',dev:'SODIC',zone:'القاهرة الجديدة',loc:'الجولدن سكوير — التجمع الخامس، قرب شارع التسعين',t:[['شقق وبنتهاوس ودوبلكس وتوين وفيلات','109 – 660 م²','']],ask:1,pay:'مقدم 5 – 10% — تقسيط 6 – 10 سنوات',del:'وحدات جاهزة وأخرى بنهاية 2026',note:'الأسعار المنشورة متضاربة جدًا بين المصادر (من 11,100,000 لـ 29,450,000) — السعر المؤكد بقائمة مرحلة مؤرخة عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'Mivida',dev:'Emaar Misr',zone:'القاهرة الجديدة',loc:'التجمع الخامس — شارع التسعين',t:[['شقق وتاون هاوس وتوين هاوس','','13,000,000']],pay:'مقدم 5% — تقسيط حتى 5 سنوات',del:'وحدات جاهزة',note:'مشروع قائم ومبني — مخزون جاهز برايمري، مش إطلاق جديد. مفيش أسعار لكل نوع منشورة للإصدار الحالي.'},
+ {a:'newcairo',k:'res',name:'Azad Views',dev:'Tameer (Taameer)',zone:'القاهرة الجديدة',loc:'التجمع الخامس',t:[['شقق','81 – 189 م²','18,300,000']],pay:'مقدم 10% — تقسيط حتى 5 سنوات للشقق',del:'وحدات جاهزة وأخرى حتى 2028',note:'أسعار الشقق لحد 29,500,000 حسب الوحدة.'},
+ {a:'newcairo',k:'res',name:'Liora Residence',dev:'Sakina Developments',zone:'القاهرة الجديدة',loc:'التجمع الخامس',t:[['شقق','من 146 م²','2,800,000']],pay:'مقدم من 10%',del:'ديسمبر 2028',note:'السعر منخفض بشكل ملحوظ جدًا عن متوسط التجمع الخامس — لازم التأكيد مع المطور قبل أي حجز.'},
+ {a:'newcairo',k:'res',name:'M Signature',dev:'Vantage Developments',zone:'القاهرة الجديدة',loc:'التجمع الخامس',t:[['استوديو','من 90 م²','3,500,000'],['غرفة','','4,400,000'],['غرفتين','','7,000,000']],pay:'حجز 10% — تقسيط حتى 10 سنوات',del:'خلال 30 شهر من التعاقد'},
+ {a:'newcairo',k:'res',name:'Lazura',dev:'Lazura Developments',zone:'القاهرة الجديدة',loc:'التجمع الخامس — View Zone',t:[['غرفتين','من 107 م²','4,900,000'],['3 غرف','','5,700,000']],pay:'خطط من 0% مقدم — تقسيط حتى 10 سنوات',note:'فيه قائمة تانية بتبدأ من 3,299,150 لوحدات أصغر — التأكيد عند الاستفسار.'},
+ {a:'newcairo',k:'res',name:'Yellow Residence',dev:'Urbnlanes Developments',zone:'القاهرة الجديدة',loc:'التجمع الخامس',t:[['شقق','من 80 م²','6,542,000']],pay:'مقدم 5% + 5% بعد 3 شهور — تقسيط حتى 10 سنوات بدون فوائد',del:'خلال 3 سنوات — تسليم على الطوب الأحمر',note:'الرقم بداية إجمالية — مفيش أسعار لكل نوع منشورة.'},
+ {a:'newcairo',k:'res',name:'Maliv',dev:'Kulture Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس',t:[['وحدات 1 – 4 غرف','43 – 298 م²','3,393,250']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'2029',note:'فيه مرحلة تجارية (Maliv Street) تسليمها 30 يونيو 2030.'},
+ {a:'newcairo',k:'res',name:'Glen',dev:'IL Cazar Developments',zone:'القاهرة الجديدة',loc:'التجمع السادس',t:[['شقق 2 – 3 غرف','120 – 280 م²','8,303,412']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'2028 – 2030 حسب المرحلة'},
+ // ---------- القاهرة الجديدة — مختلط وتجاري ----------
+ {a:'newcairo',k:'res',name:'District 5',dev:'Marakez',zone:'القاهرة الجديدة',loc:'قطامية الجديدة — طريق العين السخنة، 7 دقائق من شارع التسعين',t:[['شقق','82 – 322 م²','11,285,000'],['مكاتب Mindhaus','من 59 م²','16,773,000'],['دوبلكس','','24,051,000']],pay:'مقدم 10% — تقسيط 5 – 7 سنوات',del:'اتسلم جزئيًا — مرحلة حالية مارس 2026 ومراحل لاحقة',note:'مشروع مختلط: سكني ومكاتب وتجاري وترفيهي.'},
+ {a:'newcairo',k:'res',name:'City Gate',dev:'Qatari Diar Egypt',zone:'القاهرة الجديدة',loc:'شرق القاهرة الجديدة — الدائري الأوسط، بين القاهرة الجديدة والعاصمة',t:[['غرفتين (Sapphire)','107 م²','11,530,000'],['3 غرف (Sapphire)','151 م²','14,610,000'],['مكاتب (Level)','108 – 192 م²','18,000,000'],['فيلات (Jade Hills)','423 – 714 م²','70,390,000']],pay:'مقدم 5% — شقق تقسيط 10 سنوات، فيلات ومكاتب 8 سنوات',del:'المراحل الحالية أكتوبر 2030 — فيلات سابقة اتسلمت من ديسمبر 2024',note:'مدينة مختلطة على 2,023 فدان: سكن وجولف ومدارس ومستشفى وبزنس بارك.'},
+ {a:'newcairo',k:'mall',name:'One Ninety',dev:'LMD (Landmark Sabbour)',zone:'القاهرة الجديدة',loc:'الدائري × التسعين الجنوبي — التجمع الخامس',t:[['مكاتب','من 101 م²','27,776,000'],['محلات','110 – 379 م²','']],pay:'مقدم 5% — تقسيط 8 سنوات (خطط أقصر متاحة)',del:'أقرب تسليم ديسمبر 2026',note:'مشروع مختلط: بزنس كوارتر وريتيل وفنادق W وAloft وW Residences. الرقم المعروض بداية برايمري — أرقام أقل من كده ريسيل.'},
+ {a:'newcairo',k:'mall',name:'EDNC (Eastown District)',dev:'SODIC',zone:'القاهرة الجديدة',loc:'داخل Eastown — شارع التسعين، بجوار الجامعة الأمريكية',t:[['مكاتب','120 – 324 م²','58,385,000']],pay:'مقدم 10% — تقسيط 6 سنوات',del:'نهاية 2026 — Core & Shell',note:'سعر قائمة المطور بيبدأ من 60,721,000 — الرقم المعروض بداية القوائم المتاحة.'},
+ {a:'newcairo',k:'mall',name:'Palmet New Cairo',dev:'Palm Hills Developments',zone:'القاهرة الجديدة',loc:'الدائري الأوسط قرب شارع التسعين',t:[['مكاتب','68 – 254 م²','13,030,000']],pay:'مقدم 5% — تقسيط 8 سنوات',del:'2027 – 2028',note:'فيه دليل مولات بيبدأ من 9,170,000 لوحدات أصغر/أقدم — التأكيد عند الاستفسار.'},
+ {a:'newcairo',k:'mall',name:'Heartwork',dev:'Mountain View',zone:'القاهرة الجديدة',loc:'داخل Mountain View iCity — التجمع الخامس',t:[['مكاتب','من 65 م²','6,640,000'],['مباني مكاتب كاملة','لحد 355 م²','53,250,000']],del:'مرحلة 3 — تسليم 2027 في القوائم',note:'بزنس بارك — مفيش سعر بداية مطور موحد منشور؛ الأسعار من قوائم وحدات، وشروط الدفع فيها دفعات مقدمة كبيرة.'},
+ {a:'newcairo',k:'mall',name:'Mivida Business Park',dev:'Emaar Misr',zone:'القاهرة الجديدة',loc:'داخل Mivida — التجمع الخامس',t:[['مكاتب','','15,000,000']],pay:'مقدم 10% — تقسيط 6 سنوات',note:'الرقم بداية إجمالية بس — مفيش أسعار لكل نوع ولا للمتر منشورة.'},
+ {a:'newcairo',k:'mall',name:'5A by The Waterway',dev:'The Waterway / District 5',zone:'القاهرة الجديدة',loc:'التجمع الخامس — الطريق الدائري / District 5',t:[['مكاتب ومحلات','','']],ask:1,note:'مفيش قائمة أسعار مطور منشورة — أسعار قوائم فردية بس (مثال: مكتب 182 م² بـ 47,320,000). التفاصيل عند الاستفسار.'}
 ];
 
 var projFilter='all';
+var selectedArea=null;
+var heroFilter=null; // 'types' — من كرت «أنواع الوحدات» اللي فوق
+var typeFilter=''; // نوع وحدة مختار من فلاتر الأنواع
 var projGrid=document.getElementById('projGrid');
 var projCount=document.getElementById('projCount');
+
+// ===== Areas: each project belongs to one area; projects show only after its area is opened =====
+var AREAS=[
+  {id:'obour',name:'مدينة العبور',desc:'كمبوندات ومولات العبور والعبور الجديدة — برايمري من المطور مباشرة'},
+  {id:'shorouk',name:'مدينة الشروق',desc:'كمبوندات ومولات مدينة الشروق — برايمري من المطور مباشرة'},
+  {id:'suez',name:'طريق السويس ونيو هليوبوليس',desc:'كمبوندات نيو هليوبوليس ومشاريع طريق السويس (تاج سيتي وسراي)'},
+  {id:'badr',name:'مدينة بدر',desc:'كمبوندات ومولات مدينة بدر — برايمري من المطور مباشرة'},
+  {id:'newcairo',name:'القاهرة الجديدة',desc:'مشاريع القاهرة الجديدة والتجمع الخامس والتجمع السادس'},
+  {id:'redsea',name:'البحر الأحمر',desc:'مشاريع البحر الأحمر'},
+  {id:'capital',name:'العاصمة الإدارية الجديدة',desc:'مشاريع العاصمة الإدارية الجديدة'},
+  {id:'sokhna',name:'العين السخنة',desc:'مشاريع العين السخنة'},
+  {id:'northcoast',name:'الساحل الشمالي',desc:'مشاريع الساحل الشمالي'}
+];
+function areaOf(p){
+  if(p.a) return p.a;
+  var z=(p.zone||'')+' '+(p.loc||'');
+  if(z.indexOf('شروق')>-1) return 'shorouk';
+  if(z.indexOf('قاهرة')>-1||z.indexOf('تجمع')>-1) return 'newcairo';
+  if(z.indexOf('غردقة')>-1||z.indexOf('بحر')>-1) return 'redsea';
+  if(z.indexOf('عاصمة')>-1) return 'capital';
+  if(z.indexOf('سخنة')>-1) return 'sokhna';
+  if(z.indexOf('ساحل')>-1) return 'northcoast';
+  return 'obour';
+}
+function areaName(id){ var a=AREAS.filter(function(x){return x.id===id})[0]; return a?a.name:id; }
+function setStatActive(mode){
+  document.querySelectorAll('[data-hero-filter]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-hero-filter')===mode); });
+}
+function showAreas(){
+  document.getElementById('areas').classList.remove('hidden');
+  setStatActive('areas');
+}
+function resetTypeChips(){
+  document.querySelectorAll('#typeRow .chip').forEach(function(c,i){ c.classList.toggle('active', i===0); });
+}
+function updateFilterUI(){
+  var banner=document.getElementById('filterBanner');
+  var txt=document.getElementById('filterBannerText');
+  var label='';
+  if(selectedArea==='__all__' && typeFilter) label='🔎 الفلتر شغال: نوع الوحدة «'+typeFilter+'» — المشاريع من النوع ده في كل المناطق';
+  if(label){ txt.textContent=label; banner.classList.remove('hidden'); } else { banner.classList.add('hidden'); }
+}
+function openArea(id,scroll){
+  selectedArea=id;
+  heroFilter=null; typeFilter='';
+  resetTypeChips();
+  document.getElementById('typeRow').classList.add('hidden');
+  setStatActive(null);
+  document.querySelectorAll('.area-tile').forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-area-tile')===id); });
+  var a=AREAS.filter(function(x){return x.id===id})[0];
+  document.getElementById('projTitle').textContent='مشاريع '+a.name;
+  document.getElementById('projDesc').textContent=a.desc+' — دي مشاريع المنطقة دي بس. أنواع الوحدات ومساحاتها وأسعار البداية وخطط السداد ومواعيد الاستلام تحت، ودوس على أي مشروع لعرض تفاصيله وموقعه على الخريطة.';
+  var sec=document.getElementById('projects');
+  sec.classList.remove('hidden');
+  updateFilterUI();
+  renderProjects();
+  if(scroll!==false) sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openGlobalFilter(mode,scroll){
+  selectedArea='__all__';
+  heroFilter=mode;
+  typeFilter='';
+  resetTypeChips();
+  document.getElementById('typeRow').classList.toggle('hidden', mode!=='types');
+  setStatActive(mode);
+  document.querySelectorAll('.area-tile').forEach(function(t){ t.classList.remove('active'); });
+  var titles={types:'مشاريع حسب نوع الوحدة — كل المناطق'};
+  var descs={types:'اختار نوع الوحدة من الأزرار اللي تحت — شقق، فيلات، دوبلكس، بنتهاوس، شاليهات، محلات، مكاتب أو عيادات — وهيظهر لك مشاريع النوع ده من كل المناطق. دوس على أي مشروع لعرض تفاصيله وموقعه على الخريطة.'};
+  document.getElementById('projTitle').textContent=titles[mode]||'كل المشاريع';
+  document.getElementById('projDesc').textContent=descs[mode]||'';
+  var sec=document.getElementById('projects');
+  sec.classList.remove('hidden');
+  updateFilterUI();
+  renderProjects();
+  if(scroll!==false) sec.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.area-tile').forEach(function(t){
+  t.addEventListener('click',function(){
+    var id=t.getAttribute('data-area-tile');
+    if(selectedArea===id && !document.getElementById('projects').classList.contains('hidden')){
+      document.getElementById('projects').scrollIntoView({behavior:'smooth',block:'start'});
+    } else { openArea(id); }
+  });
+});
+document.getElementById('projClose').addEventListener('click',function(){
+  selectedArea=null; heroFilter=null; typeFilter='';
+  resetTypeChips();
+  document.getElementById('typeRow').classList.add('hidden');
+  setStatActive(null);
+  document.getElementById('projects').classList.add('hidden');
+  document.querySelectorAll('.area-tile').forEach(function(t){ t.classList.remove('active'); });
+  showAreas();
+  document.getElementById('areas').scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('filterClear').addEventListener('click',function(){
+  heroFilter=null; typeFilter=''; projFilter='all';
+  resetTypeChips();
+  document.getElementById('typeRow').classList.add('hidden');
+  setStatActive(null);
+  document.querySelectorAll('#projChips .chip').forEach(function(c,i){ c.classList.toggle('active', i===0); });
+  if(selectedArea==='__all__'){ selectedArea=null; document.getElementById('projects').classList.add('hidden'); showAreas(); document.getElementById('areas').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  updateFilterUI(); renderProjects();
+});
+AREAS.forEach(function(a){
+  var n=projects.filter(function(p){ return areaOf(p)===a.id; }).length;
+  var el=document.getElementById('cnt-'+a.id);
+  if(el) el.textContent = n ? (n+' مشروع') : 'لسه بتتضاف';
+});
+
+function typeMatches(p,type){
+  if(!type) return true;
+  var keys={
+    'شقق':['شق','غرف','استوديو','غرفة'],
+    'فيلات':['فيلا','تاون','توين'],
+    'دوبلكس':['دوبلكس'],
+    'بنتهاوس':['بنتهاوس'],
+    'شاليهات':['شاليه'],
+    'محلات':['محل','تجاري'],
+    'مكاتب':['مكتب','إداري','اداري'],
+    'عيادات':['عياد','طبي','طبية']
+  };
+  var ks=keys[type]||[type];
+  return (p.t||[]).some(function(r){ return ks.some(function(k){ return (r[0]||'').indexOf(k)>-1; }); });
+}
 function renderProjects(){
-  var list=projects.filter(function(p){ return projFilter==='all' || p.k===projFilter; });
-  var resN=projects.filter(function(p){return p.k==='res'}).length;
-  var mallN=projects.filter(function(p){return p.k==='mall'}).length;
-  projCount.textContent='عدد المشاريع: '+projects.length+' ('+resN+' سكني ومختلط + '+mallN+' تجاري)';
+  var isGlobal=(selectedArea==='__all__');
+  var inArea=isGlobal ? projects.slice() : projects.filter(function(p){ return selectedArea && areaOf(p)===selectedArea; });
+  var list=inArea.filter(function(p){ return (projFilter==='all' || p.k===projFilter) && typeMatches(p,typeFilter); });
+  var resN=inArea.filter(function(p){return p.k==='res'}).length;
+  var mallN=inArea.filter(function(p){return p.k==='mall'}).length;
+  if(isGlobal){
+    projCount.textContent='النتيجة: '+list.length+' مشروع'+(typeFilter?' — نوع الوحدة: '+typeFilter:'')+(projFilter==='res'?' — سكني بس':projFilter==='mall'?' — تجاري بس':'');
+  } else {
+    projCount.textContent = inArea.length ? ('مشاريع '+areaName(selectedArea)+': '+inArea.length+' ('+resN+' سكني ومختلط + '+mallN+' تجاري)'+(list.length!==inArea.length?' — المعروض بعد الفلتر: '+list.length:'')) : '';
+  }
   projGrid.innerHTML='';
+  if(list.length===0){
+    if(inArea.length>0){
+      projGrid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><h3>لا توجد نتائج مطابقة للفلتر ده</h3><p>جرّب اختيار «الكل» من الفلاتر اللي فوق، أو دوس «إلغاء الفلتر» لعرض كل المشاريع المتاحة.</p></div>';
+      return;
+    }
+    var emptyName=isGlobal?'كل المناطق':areaName(selectedArea);
+    projGrid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="big">🏗️</div><h3>لسه مفيش مشاريع منشورة في '+esc(emptyName)+'</h3><p>مشاريع المنطقة دي بتتجهز وهننزلها هنا أول ما تجهز. لو بتدور على حاجة معينة في '+esc(emptyName)+'، كلمنا واتساب وهنبعت لك المتاح دلوقتي.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink('مرحبًا، عايز استفسر عن المشاريع والوحدات المتاحة في '+emptyName)+'">'+WA_SVG+' استفسر على واتساب</a></div>';
+    return;
+  }
   list.forEach(function(p){
     var gi=projects.indexOf(p);
     var card=document.createElement('article'); card.className='pcard'; card.setAttribute('data-proj',gi); card.setAttribute('tabindex','0'); card.setAttribute('role','button'); card.setAttribute('aria-label','عرض تفاصيل مشروع '+p.name);
@@ -655,7 +1197,7 @@ function renderProjects(){
     if(p.del) meta+='<span>🗓️ الاستلام: '+esc(p.del)+'</span>';
     if(p.ask) meta+='<span>💬 الأسعار والتفاصيل عند الاستفسار</span>';
     var waMsg='مرحبًا، عايز استفسر عن تفاصيل أكتر عن مشروع '+p.name+' في '+p.zone+(p.loc?' — '+p.loc:'');
-    var cardMapUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.zone+' مدينة العبور مصر');
+    var cardMapUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.zone+' '+areaName(areaOf(p))+' مصر');
     card.innerHTML='<div><h3 dir="auto">'+esc(p.name)+'</h3><div class="dev">'+esc(p.dev)+'</div></div>'
       +'<span class="zone">'+(p.k==='res'?'🏡 سكني / مختلط':'🏬 تجاري')+' — '+esc(p.zone)+'</span>'
       +(p.loc?'<a class="ploc" href="'+cardMapUrl+'" target="_blank" rel="noopener" style="text-decoration:none" title="افتح موقع المشروع على Google Maps">📍 '+esc(p.loc)+' 📌</a>':'')
@@ -663,8 +1205,13 @@ function renderProjects(){
       +(p.note?'<p class="pnote">'+esc(p.note)+'</p>':'')
       +(meta?'<div class="pmeta">'+meta+'</div>':'')
       +'<button type="button" class="details-link">عرض التفاصيل الكاملة — الشكل والموقع والمخطط ←</button>'
-      +'<div class="wa-action"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+waLink(waMsg)+'">'+WA_SVG+' استفسر على واتساب — تفاصيل أكتر</a></div>';
-    card.addEventListener('click',function(e){ if(e.target.closest('a')) return; openProject(gi); });
+      +'<div class="wa-action"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+waLink(waMsg)+'">'+WA_SVG+' استفسر على واتساب — تفاصيل أكتر</a><button type="button" class="btn btn-outline btn-sm" data-compare="'+gi+'" aria-label="مقارنة مشروع '+esc(p.name)+' بمشروع تاني">⚖️ قارن</button></div>';
+    var cb=card.querySelector('[data-compare]');
+    if(cb){
+      if(typeof cmpSel!=='undefined' && cmpSel.indexOf(gi)>-1) cb.classList.add('on');
+      cb.addEventListener('click',function(ev){ ev.stopPropagation(); toggleCompare(gi); });
+    }
+    card.addEventListener('click',function(e){ if(e.target.closest('a')||e.target.closest('[data-compare]')) return; openProject(gi); });
     card.addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.target.closest('a')) openProject(gi); });
     projGrid.appendChild(card);
   });
@@ -684,7 +1231,7 @@ function projDesign(p){
   if(p.k==='mall'){
     return 'مول تجاري بتصميم عصري في '+p.zone+'، مخصص للأنشطة التجارية والإدارية والطبية'+(types?' ويضم: '+types:'')+'. الواجهات حديثة والمداخل واضحة على الشوارع الرئيسية المحيطة، بما يناسب المحلات والمكاتب والعيادات الباحثة عن موقع ظاهر وحركة عملاء مستمرة.';
   }
-  return 'مشروع سكني بتصميم عصري في '+p.zone+'، يضم وحدات بأنواع ومساحات متنوعة'+(types?' تشمل: '+types:'')+'، بما يناسب الأسر الباحثة عن سكن هادئ داخل مدينة العبور. التوزيع العام للمشروعات من هذا النوع يعتمد على عمارات أو فيلات بواجهات حديثة تتوسطها مساحات مفتوحة وطرق داخلية منظمة.';
+  return 'مشروع سكني بتصميم عصري في '+p.zone+'، يضم وحدات بأنواع ومساحات متنوعة'+(types?' تشمل: '+types:'')+'، بما يناسب الأسر الباحثة عن سكن هادئ داخل '+areaName(areaOf(p))+'. التوزيع العام للمشروعات من هذا النوع يعتمد على عمارات أو فيلات بواجهات حديثة تتوسطها مساحات مفتوحة وطرق داخلية منظمة.';
 }
 function openProject(i){
   var p=projects[i]; if(!p) return;
@@ -716,12 +1263,12 @@ function openProject(i){
   document.getElementById('pdDesign').textContent=projDesign(p);
   var waMsg='مرحبًا، عايز استفسر عن تفاصيل أكتر عن مشروع '+p.name+' في '+p.zone+(p.loc?' — '+p.loc:'');
   document.getElementById('pdWa').href=waLink(waMsg);
-  var q=encodeURIComponent(p.name+' '+p.zone+' مدينة العبور مصر');
+  var q=encodeURIComponent(p.name+' '+p.zone+' '+areaName(areaOf(p))+' مصر');
   var mapUrl='https://www.google.com/maps/search/?api=1&query='+q;
   var locEl=document.getElementById('pdLoc');
   locEl.href=mapUrl;
   locEl.innerHTML='📍 '+(p.loc||p.zone)+' <span style="color:var(--gold-dark);font-size:13.5px;font-weight:800">— دوس هنا لفتح الموقع على Google Maps 📌</span>';
-  document.getElementById('pdLocSub').textContent='المنطقة: '+p.zone+' — مدينة العبور، مصر. الضغط على العنوان أو زر الخرائط بيفتح Google Maps مباشرة وعليها مكان المشروع متعلّم بـ pin.';
+  document.getElementById('pdLocSub').textContent='المنطقة: '+p.zone+' — '+areaName(areaOf(p))+'، مصر. الضغط على العنوان أو زر الخرائط بيفتح Google Maps مباشرة وعليها مكان المشروع متعلّم بـ pin.';
   document.getElementById('pdMap').href=mapUrl;
   document.getElementById('pdDir').href='https://www.google.com/maps/dir/?api=1&destination='+q;
   if(pdDlg.showModal) pdDlg.showModal();
@@ -734,7 +1281,263 @@ document.getElementById('projChips').addEventListener('click',function(e){
   this.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
   b.classList.add('active'); projFilter=b.getAttribute('data-pf'); renderProjects();
 });
-renderProjects();
+// ===== Unit-type chips (من كرت «أنواع الوحدات»): اختيار نوع بيفلتر المشاريع على النوع ده في كل المناطق =====
+document.getElementById('typeRow').addEventListener('click',function(e){
+  var b=e.target.closest('.chip'); if(!b) return;
+  this.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+  b.classList.add('active');
+  typeFilter=b.getAttribute('data-type')||'';
+  updateFilterUI(); renderProjects();
+});
+// ===== Hero stat cards: «المناطق» opens the areas grouped under it; «أنواع الوحدات» filters by unit type =====
+document.querySelectorAll('[data-hero-filter]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var mode=btn.getAttribute('data-hero-filter');
+    if(mode==='areas'){
+      var sec=document.getElementById('areas');
+      if(!sec.classList.contains('hidden')){
+        sec.classList.add('hidden');
+        btn.classList.remove('active');
+        document.getElementById('top').scrollIntoView({behavior:'smooth',block:'start'});
+        return;
+      }
+      setStatActive('areas');
+      document.getElementById('projects').classList.add('hidden');
+      selectedArea=null; heroFilter=null; typeFilter='';
+      document.querySelectorAll('.area-tile').forEach(function(t){ t.classList.remove('active'); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); });
+      sec.classList.remove('hidden');
+      sec.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    openGlobalFilter(mode);
+  });
+});
+// أي رابط بيشاور على قسم المناطق (القائمة اللي فوق أو زر «استكشف المناطق») بيفتحه لو كان مقفول
+document.querySelectorAll('a[href="#areas"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var sec=document.getElementById('areas');
+    if(sec.classList.contains('hidden')){
+      e.preventDefault();
+      showAreas();
+      sec.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+// ===== Moving ticker: a general, always-visible overview of the available units =====
+function buildTicker(){
+  var items=[];
+  units.forEach(function(u){
+    items.push('<span class="tk">🏠 <b>'+esc(u.title)+'</b> '+esc(u.area)+(u.price?' — '+fmt(u.price)+' ج.م':'')+'</span>');
+  });
+  projects.forEach(function(p){
+    (p.t||[]).forEach(function(r){
+      if(r[2]) items.push('<span class="tk">🏠 <b>'+esc(p.name)+'</b> '+esc(r[0])+(r[1]?' — '+esc(r[1]):'')+' — يبدأ من '+esc(r[2])+' ج.م</span>');
+      else if(p.from) items.push('<span class="tk">🏠 <b>'+esc(p.name)+'</b> '+esc(r[0])+' — الأسعار تبدأ من '+esc(p.from)+' ج.م</span>');
+    });
+  });
+  if(!items.length) items.push('<span class="tk">🏠 وحدات ومشاريع جديدة بتتضاف باستمرار — كلمنا واتساب لأحدث المتاح</span>');
+  var group='<div class="tk-group">'+items.join('')+'</div>';
+  var track=document.getElementById('tickerTrack');
+  track.innerHTML=group+'<div class="tk-group" aria-hidden="true">'+items.join('')+'</div>';
+  track.style.animationDuration=Math.max(40, items.length*3.5)+'s';
+}
+buildTicker();
+
+// ===== حاسبة الاستثمار (ROI / ROE) — كل الأرقام من إدخال العميل + أسعار بداية مشاريع الموقع =====
+function parsePrice(s){ if(!s) return null; var n=parseFloat(String(s).replace(/[^0-9.]/g,'')); return isNaN(n)?null:n; }
+function areaStats(id){
+  var list=projects.filter(function(p){ return areaOf(p)===id; });
+  var prices=[];
+  list.forEach(function(p){
+    (p.t||[]).forEach(function(r){ var v=parsePrice(r[2]); if(v) prices.push(v); });
+    var f=parsePrice(p.from); if(f) prices.push(f);
+  });
+  prices.sort(function(a,b){return a-b});
+  return {count:list.length, min:prices.length?prices[0]:null, max:prices.length?prices[prices.length-1]:null};
+}
+var roiArea=document.getElementById('roiArea');
+if(roiArea){
+  AREAS.forEach(function(a){ var o=document.createElement('option'); o.value=a.id; o.textContent=a.name; roiArea.appendChild(o); });
+  roiArea.value='newcairo';
+}
+function roiCalc(){
+  var info=document.getElementById('roiAreaInfo');
+  var out=document.getElementById('roiResults');
+  if(!info||!out) return;
+  var aid=roiArea.value;
+  var st=areaStats(aid);
+  if(st.count){
+    info.innerHTML='📍 <b>'+esc(areaName(aid))+'</b> على الموقع: '+st.count+' مشروع منشور'+(st.min?' — أسعار البداية المنشورة للمشاريع والوحدات فيها من <b>'+fmt(st.min)+' ج.م</b> لحد <b>'+fmt(st.max)+' ج.م</b> (أسعار بداية، وبتختلف حسب النوع والمرحلة)':'')+'. الموقع لا ينشر أرقام إيجار أو نسب زيادة للمناطق — الإيجار والزيادة اللي تحت تقديرك انت.';
+  } else {
+    info.innerHTML='📍 <b>'+esc(areaName(aid))+'</b>: لسه مفيش مشاريع منشورة في المنطقة دي على الموقع، فمفيش أساس حساب من بيانات الموقع — الحاسبة هتشتغل بالأرقام اللي تدخلها انت بس.';
+  }
+  var price=parseFloat(document.getElementById('roiPrice').value)||0;
+  var size=parseFloat(document.getElementById('roiSize').value)||0;
+  var rent=parseFloat(document.getElementById('roiRent').value)||0;
+  var downRaw=document.getElementById('roiDown').value;
+  var down=parseFloat(downRaw);
+  var growthRaw=document.getElementById('roiGrowth').value;
+  var growth=parseFloat(growthRaw);
+  if(!price){
+    out.innerHTML='<div class="res-hint">دخّل سعر الوحدة الحالي على الأقل — وبعده الإيجار المتوقع والمقدم ونسبة الزيادة اللي انت متوقعها — وهنحسب لك النتائج هنا على طول. كل خانة اختيارية لوحدها: كل ما تدخل بيانات أكتر، نتائج أكتر هتظهر.</div>';
+    return;
+  }
+  var cards='';
+  function card(label,val){ return '<div class="res-card"><span>'+label+'</span><b>'+val+'</b></div>'; }
+  cards+=card('سعر الوحدة اللي دخلته', fmt(price)+' ج.م');
+  if(size) cards+=card('سعر المتر التقديري', fmt(Math.round(price/size))+' ج.م/م²');
+  if(rent){
+    var annual=rent*12;
+    cards+=card('الإيجار الشهري المتوقع (تقديرك)', fmt(rent)+' ج.م');
+    cards+=card('العائد الإيجاري السنوي التقديري', fmt(annual)+' ج.م');
+    cards+=card('ROI — العائد الإيجاري السنوي', (annual/price*100).toFixed(2)+'٪');
+    if(downRaw!=='' && !isNaN(down) && down>0){
+      var dpAmt=price*down/100;
+      cards+=card('المقدم المدفوع ('+down+'٪)', fmt(Math.round(dpAmt))+' ج.م');
+      cards+=card('ROE — العائد على المقدم المدفوع', (annual/dpAmt*100).toFixed(2)+'٪');
+    }
+  }
+  if(growthRaw!=='' && !isNaN(growth)){
+    var p2=price*Math.pow(1+growth/100,2);
+    cards+=card('الزيادة المتوقعة بعد سنتين ('+growth+'٪ سنويًا)', fmt(Math.round(p2-price))+' ج.م ('+((Math.pow(1+growth/100,2)-1)*100).toFixed(1)+'٪)');
+    cards+=card('سعر الوحدة المتوقع بعد سنتين', fmt(Math.round(p2))+' ج.م');
+  }
+  if(!rent && (growthRaw==='' || isNaN(growth))){
+    cards+='<div class="res-hint" style="grid-column:1/-1">دخّل الإيجار الشهري المتوقع عشان يظهر العائد والـ ROI والـ ROE، ودخّل نسبة الزيادة السنوية اللي متوقعها عشان يظهر سعر الوحدة بعد سنتين.</div>';
+  }
+  out.innerHTML='<div class="res-grid">'+cards+'</div>';
+}
+['roiArea','roiPrice','roiSize','roiRent','roiDown','roiGrowth'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el){ el.addEventListener('input',roiCalc); el.addEventListener('change',roiCalc); }
+});
+roiCalc();
+
+// ===== حاسبة التشطيب والتقسيط — التكلفة من أرقام العميل (المساحة × سعر المتر اللي قدّره) =====
+function finCalc(){
+  var out=document.getElementById('finResults');
+  if(!out) return;
+  var size=parseFloat(document.getElementById('finSize').value)||0;
+  var rate=parseFloat(document.getElementById('finRate').value)||0;
+  var downRaw=document.getElementById('finDown').value;
+  var down=parseFloat(downRaw);
+  var months=parseFloat(document.getElementById('finMonths').value)||0;
+  if(!size || !rate){
+    out.innerHTML='<div class="res-hint">دخّل مساحة الوحدة وسعر متر التشطيب اللي انت مقدّره حسب الخامات اللي عايزها — وهنحسب لك إجمالي تكلفة التشطيب التقديرية، ولو دخلت نسبة مقدم ومدة تقسيط هنطلع لك القسط الشهري.</div>';
+    return;
+  }
+  var total=size*rate;
+  var cards='';
+  function card(label,val){ return '<div class="res-card"><span>'+label+'</span><b>'+val+'</b></div>'; }
+  cards+=card('إجمالي تكلفة التشطيب التقديرية', fmt(Math.round(total))+' ج.م');
+  cards+=card('الحساب', fmt(size)+' م² × '+fmt(rate)+' ج.م/م²');
+  if(downRaw!=='' && !isNaN(down) && down>0){
+    var dpAmt=total*down/100;
+    cards+=card('مقدم التشطيب ('+down+'٪)', fmt(Math.round(dpAmt))+' ج.م');
+    if(months>0) cards+=card('القسط الشهري للباقي على '+fmt(months)+' شهر', fmt(Math.round((total-dpAmt)/months))+' ج.م');
+  } else if(months>0){
+    cards+=card('القسط الشهري (من غير مقدم) على '+fmt(months)+' شهر', fmt(Math.round(total/months))+' ج.م');
+  }
+  out.innerHTML='<div class="res-grid">'+cards+'</div>';
+}
+['finSize','finRate','finDown','finMonths'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el){ el.addEventListener('input',finCalc); el.addEventListener('change',finCalc); }
+});
+finCalc();
+
+// ===== أداة مقارنة المشاريع — أيقونة ثابتة + اختيار من الكروت أو من القوائم =====
+var cmpSel=[];
+var cmpDlg=document.getElementById('cmpDialog');
+function cmpOptions(sel,selected){
+  sel.innerHTML='';
+  var groups={};
+  projects.forEach(function(p,i){ var a=areaOf(p); (groups[a]=groups[a]||[]).push(i); });
+  AREAS.forEach(function(a){
+    if(!groups[a.id]) return;
+    var og=document.createElement('optgroup'); og.label=a.name;
+    groups[a.id].forEach(function(i){
+      var o=document.createElement('option'); o.value=i; o.textContent=projects[i].name+' — '+projects[i].dev; og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  // مشاريع العبور (من غير حقل منطقة) بتتدرج تحت منطقتها تلقائيًا فوق؛ أي مشروع برا القائمة بيتلحق هنا
+  var covered={}; sel.querySelectorAll('option').forEach(function(o){ covered[o.value]=1; });
+  projects.forEach(function(p,i){ if(!covered[i]){ var o=document.createElement('option'); o.value=i; o.textContent=p.name+' — '+p.dev; sel.appendChild(o); } });
+  if(selected!=null) sel.value=selected;
+}
+function cmpCell(p){
+  var rows=(p.t||[]).map(function(r){
+    return '<div class="urow"><span class="ut">'+esc(r[0])+'</span>'+(r[1]?'<span class="us">'+esc(r[1])+'</span>':'')+(r[2]?'<span class="up">يبدأ من '+esc(r[2])+' ج.م</span>':'')+'</div>';
+  }).join('');
+  return {
+    name:'<b dir="auto">'+esc(p.name)+'</b>',
+    dev:esc(p.dev),
+    area:esc(areaName(areaOf(p)))+' — '+esc(p.zone),
+    kind:(p.k==='res'?'🏡 سكني / مختلط':'🏬 تجاري'),
+    units:rows||'—',
+    from:p.from?('تبدأ من '+esc(p.from)+' ج.م'):(p.ask?'عند الاستفسار':'—'),
+    pay:p.pay||'—',
+    del:p.del||'—',
+    loc:p.loc||p.zone
+  };
+}
+function renderCompare(){
+  var aSel=document.getElementById('cmpA'), bSel=document.getElementById('cmpB');
+  var out=document.getElementById('cmpOut');
+  var cnt=document.getElementById('cmpCount');
+  if(cnt) cnt.textContent=cmpSel.length;
+  if(!aSel||!bSel||!out) return;
+  var ai=aSel.value!==''?Number(aSel.value):null;
+  var bi=bSel.value!==''?Number(bSel.value):null;
+  if(ai==null||bi==null||ai===bi){
+    out.innerHTML='<div class="res-hint">اختار مشروعين مختلفين من القائمتين اللي فوق عشان تشوف المقارنة جنب بعض هنا.</div>';
+    return;
+  }
+  var A=cmpCell(projects[ai]), B=cmpCell(projects[bi]);
+  function row(label,x,y){ return '<tr><th>'+label+'</th><td>'+x+'</td><td>'+y+'</td></tr>'; }
+  out.innerHTML='<div style="overflow-x:auto"><table class="cmp-table">'
+    +row('المشروع',A.name,B.name)
+    +row('المطور',A.dev,B.dev)
+    +row('المنطقة',A.area,B.area)
+    +row('النوع',A.kind,B.kind)
+    +row('الوحدات وأسعار البداية',A.units,B.units)
+    +row('الأسعار تبدأ من',A.from,B.from)
+    +row('خطة السداد',A.pay,B.pay)
+    +row('الاستلام',A.del,B.del)
+    +row('الموقع',A.loc,B.loc)
+    +'</table></div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+waLink('مرحبًا، عايز استفسر عن تفاصيل أكتر عن مشروع '+projects[ai].name)+'">'+WA_SVG+' استفسر عن الأول</a><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="'+waLink('مرحبًا، عايز استفسر عن تفاصيل أكتر عن مشروع '+projects[bi].name)+'">'+WA_SVG+' استفسر عن التاني</a></div>';
+}
+function openCompare(){
+  var aSel=document.getElementById('cmpA'), bSel=document.getElementById('cmpB');
+  cmpOptions(aSel, cmpSel[0]!=null?cmpSel[0]:0);
+  cmpOptions(bSel, cmpSel[1]!=null?cmpSel[1]:(projects.length>1?1:0));
+  renderCompare();
+  if(cmpDlg.showModal) cmpDlg.showModal();
+}
+function toggleCompare(gi){
+  var i=cmpSel.indexOf(gi);
+  if(i>-1) cmpSel.splice(i,1);
+  else { cmpSel.push(gi); if(cmpSel.length>2) cmpSel.shift(); }
+  document.querySelectorAll('[data-compare]').forEach(function(b){
+    b.classList.toggle('on', cmpSel.indexOf(Number(b.getAttribute('data-compare')))>-1);
+  });
+  var cnt=document.getElementById('cmpCount');
+  if(cnt) cnt.textContent=cmpSel.length;
+  if(cmpSel.length===2) openCompare();
+}
+var cmpFloat=document.getElementById('cmpFloat');
+if(cmpFloat) cmpFloat.addEventListener('click',openCompare);
+var svcCompareBtn=document.getElementById('svcCompareBtn');
+if(svcCompareBtn) svcCompareBtn.addEventListener('click',openCompare);
+['cmpA','cmpB'].forEach(function(id){
+  var el=document.getElementById(id);
+  if(el) el.addEventListener('change',renderCompare);
+});
+document.getElementById('cmpClose').addEventListener('click',function(){ cmpDlg.close(); });
+document.getElementById('cmpCloseBtn').addEventListener('click',function(){ cmpDlg.close(); });
+cmpDlg.addEventListener('click',function(e){ if(e.target===cmpDlg) cmpDlg.close(); });
 
 render();
 </script>
