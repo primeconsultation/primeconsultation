@@ -2348,6 +2348,7 @@ render();
 </script>
 
 
+<script src="eco-data.js"></script>
 <script>
 // ===== v11: شريط أخبار الاقتصاد — ذهب محلي وعالمي + دولار (مصادر مجانية CORS، تحديث كل 10 دقائق) =====
 (function(){
@@ -2356,13 +2357,28 @@ render();
   var BRENT_URL=null; // خام برنت: لا توجد خدمة مجانية بدون مفتاح وCORS موثّقة وقت البناء — يُفعَّل بوضع رابط مصدر موثوق هنا
   function fmt(n,d){ return Number(n).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
   function getJSON(u){ return fetch(u,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); }); }
+  function ecoLocal(){
+    var d=window.ECO_DATA;
+    if(!d) return null;
+    var g24=Number(d.g24), g21=Number(d.g21), g18=Number(d.g18), g14=Number(d.g14);
+    if(!(g24>0&&g21>0&&g18>0&&g14>0)) return null;
+    var usd=Number(d.usd);
+    return {g24:g24,g21:g21,g18:g18,g14:g14,usd:(usd>0?usd:null),asof:(typeof d.asof==='string'&&d.asof)?d.asof:null};
+  }
   function load(){
     var xau=null, egp=null, brent=null, done=0;
+    var local=ecoLocal();
     function fin(){
       if(++done<3) return;
+      if(!egp&&local&&local.usd) egp=local.usd;
       var items=[];
       if(xau) items.push('🌍 أونصة الذهب عالميًا: <b>$'+fmt(xau,2)+'</b>');
-      if(xau&&egp){
+      if(local){
+        items.push('🥇 ذهب عيار 24: <b>'+fmt(local.g24)+' ج.م</b> / جرام');
+        items.push('ذهب عيار 21 (سعر السوق المحلي): <b>'+fmt(local.g21)+' ج.م</b> / جرام');
+        items.push('ذهب عيار 18: <b>'+fmt(local.g18)+' ج.م</b> / جرام');
+        items.push('ذهب عيار 14: <b>'+fmt(local.g14)+' ج.م</b> / جرام');
+      } else if(xau&&egp){
         var g24=xau/31.1035*egp;
         items.push('🥇 ذهب عيار 24: <b>'+fmt(g24)+' ج.م</b> / جرام');
         items.push('ذهب عيار 21: <b>'+fmt(g24*21/24)+' ج.م</b> / جرام');
@@ -2375,7 +2391,11 @@ render();
       var h=items.map(function(it){ return '<span class="eco-item">'+it+'</span>'; }).join('');
       track.innerHTML='<div class="eco-group">'+h+'</div><div class="eco-group" aria-hidden="true">'+h+'</div>';
       track.style.animationDuration=Math.max(30,items.length*7)+'s';
-      if(upd) upd.textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      if(upd){
+        var t=new Date();
+        if(local&&local.asof){ var ad=new Date(local.asof); if(!isNaN(ad.getTime())) t=ad; }
+        upd.textContent='آخر تحديث: '+t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});
+      }
       strip.style.display='';
     }
     getJSON('https://api.gold-api.com/price/XAU').then(function(j){ if(j&&j.price>0) xau=j.price; }).catch(function(){}).then(fin);
