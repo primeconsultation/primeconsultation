@@ -476,6 +476,7 @@ section[id],div.hero[id]{scroll-margin-top:88px}
     <a href="#svc-finish">🎨 ديزاين وتشطيب + حاسبة التشطيب</a>
     <a href="#svc-resale">📈 إعادة بيع وحدتك</a>
     <a href="#svc-invest">💼 الاستثمار والمقارنة</a>
+    <a href="#rentbuy">🏠 حاسبة إيجار ولا تمليك؟</a>
     <a href="#svc-follow">🤝 متابعة لحد الاستلام</a>
   </nav>
 </div>
@@ -690,6 +691,93 @@ section[id],div.hero[id]{scroll-margin-top:88px}
     </div>
   </section>
 
+  <!-- RENT VS BUY CALCULATOR -->
+  <section id="rentbuy">
+    <div class="sec-head">
+      <div>
+        <h2>🏠 إيجار ولا تمليك؟</h2>
+        <p>السؤال مش إيجار ولا قسط… السؤال: فلوسك هتكسب أكتر فين؟ دخّل سعر الوحدة والإيجار المتوقع، والحاسبة تقارن العائد الكلي للشراء بعائد أي بديل (شهادات بنك أو دهب مثلًا).</p>
+      </div>
+    </div>
+    <div class="panel">
+      <form id="rbForm" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" onsubmit="return false">
+        <label style="font-size:13.5px;font-weight:700">سعر الوحدة (ج.م) *
+          <input id="rbPrice" type="number" min="1" value="3000000" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">الإيجار الشهري المتوقع لوحدة زيها (ج.م)
+          <input id="rbRent" type="number" min="0" value="20000" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">زيادة سعر العقار سنويًا %
+          <input id="rbGrowth" type="number" step="0.5" value="7" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">عائد البديل سنويًا % — شهادات بنك أو دهب مثلًا
+          <input id="rbAlt" type="number" step="0.5" value="12" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">شهور الشقة الفاضية في السنة (اختياري)
+          <input id="rbVacant" type="number" min="0" max="11" step="0.5" value="0" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+        <label style="font-size:13.5px;font-weight:700">مصاريف الصيانة % من الإيجار السنوي (اختياري)
+          <input id="rbMaint" type="number" min="0" max="50" step="1" value="0" style="width:100%;margin-top:5px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:15px">
+        </label>
+      </form>
+      <div style="margin-top:14px;background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:15px">
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0"><span>الإيجار السنوي الفعلي (بعد الشواغر والصيانة)</span><b id="rbRentYr">—</b></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0"><span>العائد الإيجاري السنوي</span><b id="rbYield">—</b></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0"><span>العائد الكلي للشراء (إيجاري + زيادة السعر)</span><b id="rbTotal">—</b></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0"><span>عائد البديل</span><b id="rbAltOut">—</b></div>
+        <div id="rbVerdict" style="font-size:19px;font-weight:900;text-align:center;padding:12px 6px 2px">—</div>
+        <a id="rbWa" target="_blank" rel="noopener" href="#" style="display:block;text-align:center;background:#25d366;color:#062b16;font-weight:900;text-decoration:none;padding:13px;border-radius:12px;margin-top:12px;font-size:16px">💬 ناقش النتيجة على واتساب — 01060040919</a>
+      </div>
+      <p style="color:var(--muted);font-size:13.5px;margin:14px 0 0">⚠️ الأرقام دي تقديرات من إدخالك إنت، للتوضيح والمقارنة — مش وعد بعائد. جرّب ترفع عائد البديل أو تزود الشهور الفاضية والصيانة وشوف الحكم بيتغير إزاي.</p>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var $ = function(id){ return document.getElementById(id); };
+    var fmt = function(n){ return Math.round(n).toLocaleString('en-US'); };
+    var pct = function(x){ return (Math.round(x*100)/100).toLocaleString('en-US') + '%'; };
+    function calc(){
+      var price = +$('rbPrice').value || 0;
+      var rent = +$('rbRent').value || 0;
+      var growth = +$('rbGrowth').value || 0;
+      var alt = +$('rbAlt').value || 0;
+      var vacant = Math.min(11, Math.max(0, +$('rbVacant').value || 0));
+      var maint = Math.min(50, Math.max(0, +$('rbMaint').value || 0));
+      var gross = rent * 12;
+      var effRent = Math.max(0, rent * (12 - vacant) - gross * maint / 100);
+      var yld = price > 0 ? effRent / price * 100 : 0;
+      var total = yld + growth;
+      var diff = total - alt;
+      var diffEgp = Math.abs(diff) / 100 * price;
+      $('rbRentYr').textContent = fmt(effRent) + ' جنيه / سنة';
+      $('rbYield').textContent = pct(yld);
+      $('rbTotal').textContent = pct(total);
+      $('rbAltOut').textContent = pct(alt);
+      var verdictText;
+      $('rbVerdict').innerHTML = price <= 0 ? 'دخّل سعر الوحدة الأول'
+        : diff > 0.05 ? '✅ الشراء أفضل ليك بفرق ' + pct(diff) + ' سنويًا<div style="font-size:14px;font-weight:600;color:var(--muted);margin-top:6px">يعني حوالي ' + fmt(diffEgp) + ' جنيه زيادة في السنة على سعر الوحدة ده.</div>'
+        : diff < -0.05 ? '🏠 الإيجار والاستثمار أفضل ليك بفرق ' + pct(-diff) + ' سنويًا<div style="font-size:14px;font-weight:600;color:var(--muted);margin-top:6px">يعني حوالي ' + fmt(diffEgp) + ' جنيه زيادة في السنة لو فلوسك راحت للبديل.</div>'
+        : '⚖️ النتيجتان متقاربتان — الفرق أقل من 0.05%، والقرار هنا حسب ظروفك مش الأرقام.';
+      verdictText = price <= 0 ? 'لسه مدخلتش سعر الوحدة'
+        : diff > 0.05 ? 'النتيجة: الشراء أفضل بفرق ' + pct(diff) + ' سنويًا (حوالي ' + fmt(diffEgp) + ' جنيه في السنة)'
+        : diff < -0.05 ? 'النتيجة: الإيجار والاستثمار أفضل بفرق ' + pct(-diff) + ' سنويًا (حوالي ' + fmt(diffEgp) + ' جنيه في السنة)'
+        : 'النتيجة: النتيجتان متقاربتان (الفرق أقل من 0.05%)';
+      var msg = 'مرحبًا، جرّبت حاسبة «إيجار ولا تمليك؟» على موقع Prime Consultation:
+'
+        + 'سعر الوحدة: ' + fmt(price) + ' جنيه، الإيجار الشهري: ' + fmt(rent) + ' جنيه، زيادة السعر: ' + growth + '%، عائد البديل: ' + alt + '%'
+        + (vacant ? '، شهور فاضية: ' + vacant : '') + (maint ? '، صيانة: ' + maint + '%' : '')
+        + '
+العائد الإيجاري: ' + pct(yld) + '، العائد الكلي للشراء: ' + pct(total)
+        + '
+' + verdictText + '
+عايز أناقش النتيجة.';
+      $('rbWa').href = 'https://wa.me/201060040919?text=' + encodeURIComponent(msg);
+    }
+    ['rbPrice','rbRent','rbGrowth','rbAlt','rbVacant','rbMaint'].forEach(function(id){ $(id).addEventListener('input', calc); });
+    calc();
+  })();
+  </script>
+
   <!-- ARTICLES -->
   <section id="articles">
     <div class="sec-head">
@@ -802,6 +890,11 @@ section[id],div.hero[id]{scroll-margin-top:88px}
       <a class="panel" href="الاستثمار-في-المحلات-والمولات.html" style="text-decoration:none;display:block">
         <h3 style="margin:0 0 8px">🏬 الاستثمار في المحلات والمولات: العائد الحقيقي والمخاطر</h3>
         <p style="color:var(--muted);margin:0 0 10px">151 مولًا ومشروعًا تجاريًا من بيانات الموقع: أرخص دخول من 1,045,000 جنيه في العبور، ومقدمات من 0% وتقسيط حتى 15 سنة — وإزاي تحسب العائد من غير أوهام.</p>
+        <span style="color:var(--gold-dark);font-weight:800">اقرأ المقال ←</span>
+      </a>
+      <a class="panel" href="أفضل-كمبوندات-الشروق-للسكن-العائلي.html" style="text-decoration:none;display:block">
+        <h3 style="margin:0 0 8px">🏡 أفضل كمبوندات الشروق للسكن العائلي</h3>
+        <p style="color:var(--muted);margin:0 0 10px">32 مشروعًا سكنيًا في الشروق: أرخص دخول من 4,100,000 جنيه، وكمبوندات جاهزة للسكن الفوري، ومقدمات من 0% وتقسيط حتى 10 سنوات.</p>
         <span style="color:var(--gold-dark);font-weight:800">اقرأ المقال ←</span>
       </a>
     </div>
